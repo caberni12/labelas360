@@ -1,0 +1,470 @@
+<!doctype html>
+<html data-theme="light" lang="es" class="license-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dfeafa">
+<title>ASLabel360 PRO AI · 1.1.5</title>
+<script src="theme.js?v=115"></script>
+<link rel="manifest" href="manifest.webmanifest?v=115">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=115">
+</head>
+<body class="account-view">
+<div id="licenseGate" role="region" aria-label="Activación de ASLabel360"><div class="lic-panel"><div class="dialog-title"><img src="icon.svg" width="27" height="27" alt=""><strong>ASLabel360 PRO AI · Licenciamiento 1.1.5</strong></div><div class="lic-body"><h1>Acceso y activación</h1><p>Registra tu cuenta personal o empresarial y activa el plan contratado.</p><p id="licEmail"></p><button type="button" class="primary" id="licLogin">Continuar con Google</button><form id="licRegister" hidden><label>Tipo de titular<select id="licType"><option value="persona">Persona</option><option value="empresa">Empresa</option></select></label><label>Nombre del titular o representante<input id="licName" maxlength="120" required></label><div id="licCompany" hidden><label>RUT / identificación fiscal<input id="licTax" maxlength="60"></label><label>Razón social<input id="licOrg" maxlength="120"></label></div><button class="primary">Registrar cuenta</button></form><form id="licActivate" hidden><label>Código alfanumérico de activación<input id="licCode" autocomplete="off" maxlength="90" required placeholder="XXXXX-XXXXX-XXXXX"></label><button class="primary">Activar licencia</button></form><p id="licMessage" role="status" aria-live="polite">Comprobando licencia…</p><div class="lic-actions"><button id="licRetry" type="button">Comprobar licencia</button><button id="licLogout" type="button" hidden>Cerrar sesión</button></div></div><div class="footbar">Servicios Alejandro Silva EIRL · Licencias verificadas en línea</div></div></div>
+<svg class="art" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="paint-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6fcff"/><stop offset=".48" stop-color="#81c6fa"/><stop offset="1" stop-color="#3984c0"/></linearGradient>
+<linearGradient id="paint-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffbf"/><stop offset=".48" stop-color="#ffe477"/><stop offset="1" stop-color="#f3ad22"/></linearGradient>
+<linearGradient id="paint-aqua" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4ffff"/><stop offset=".48" stop-color="#63d5ef"/><stop offset="1" stop-color="#0085cd"/></linearGradient>
+<linearGradient id="paint-lime" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2ffd6"/><stop offset=".48" stop-color="#b3eb87"/><stop offset="1" stop-color="#58ac37"/></linearGradient>
+<linearGradient id="paint-silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset=".48" stop-color="#d8e6f3"/><stop offset="1" stop-color="#94adc3"/></linearGradient>
+<linearGradient id="paint-paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#f7fcff"/><stop offset="1" stop-color="#c0dcf5"/></linearGradient>
+<linearGradient id="paint-navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c8cffd"/><stop offset=".48" stop-color="#858fcc"/><stop offset="1" stop-color="#36469a"/></linearGradient>
+<linearGradient id="paint-red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe5d4"/><stop offset=".48" stop-color="#f98a61"/><stop offset="1" stop-color="#be3931"/></linearGradient>
+<linearGradient id="paint-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0f8ff"/><stop offset=".48" stop-color="#bbcee0"/><stop offset="1" stop-color="#728aa1"/></linearGradient>
+<symbol id="ic-new" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2H15L20 7V22H5Z M15 2V7H20" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-file" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2H15L20 7V22H5Z M15 2V7H20" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M8 11H17M8 14H17M8 17H14" fill="none" stroke="#4a85bb" stroke-width="1.25"/></symbol>
+<symbol id="ic-open" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 19V5H9L12 8H20V19Z" fill="url(#paint-gold)" stroke="#9a721b" stroke-width="1.25"/><path d="M3 20L6 10H23L20 20Z" fill="url(#paint-gold)" stroke="#a36a14" stroke-width="1.25"/><path d="M12 5C16 1 20 3 21 6L18 5M21 6L22 2" fill="none" stroke="#419132" stroke-width="1.6"/></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 2H18L22 6V22H3Z" fill="url(#paint-navy)" stroke="#353366" stroke-width="1.25"/><path d="M7 2V10H17V2M6 22V13H19V22Z" fill="url(#paint-paper)" stroke="#394583" stroke-width="1.25"/><path d="M14 4V8" fill="none" stroke="#414562" stroke-width="2.7"/><path d="M8 16H17M8 19H15" fill="none" stroke="#86a5c2" stroke-width="1"/></symbol>
+<symbol id="ic-cut" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M9 16L18 2L12 14M15 16L6 2L11 14" fill="url(#paint-silver)" stroke="#38546c" stroke-width="1.25"/><circle cx="7" cy="18" r="3.2" fill="none" stroke="#41478c" stroke-width="1.25"/><circle cx="17" cy="18" r="3.2" fill="none" stroke="#41478c" stroke-width="1.25"/><circle cx="12" cy="12" r="1" fill="url(#paint-navy)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(-2 .2) scale(.77)"><path d="M5 2H15L20 7V22H5Z M15 2V7H20" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M8 11H17M8 14H17M8 17H14" fill="none" stroke="#4a85bb" stroke-width="1.25"/></g><g transform="translate(6 5) scale(.8)"><path d="M5 2H15L20 7V22H5Z M15 2V7H20" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M8 11H17M8 14H17M8 17H14" fill="none" stroke="#4a85bb" stroke-width="1.25"/></g></symbol>
+<symbol id="ic-paste" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4H19V21H3Z" fill="url(#paint-gold)" stroke="#b67911" stroke-width="1.25"/><path d="M6 3H9V1H13V3H16V6H6Z" fill="url(#paint-silver)" stroke="#38546c" stroke-width="1.25"/><g transform="translate(8 7) scale(.72)"><path d="M5 2H15L20 7V22H5Z M15 2V7H20" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M8 11H17M8 14H17M8 17H14" fill="none" stroke="#4a85bb" stroke-width="1.25"/></g></symbol>
+<symbol id="ic-undo" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4L1 11L10 18V14Q19 12 22 19Q22 7 10 8Z" fill="url(#paint-sky)" stroke="#316693" stroke-width="1.25"/></symbol>
+<symbol id="ic-redo" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(24 0) scale(-1 1)"><path d="M10 4L1 11L10 18V14Q19 12 22 19Q22 7 10 8Z" fill="url(#paint-sky)" stroke="#316693" stroke-width="1.25"/></g></symbol>
+<symbol id="ic-print" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M5 9V2H17L20 5V10M17 2V5H20" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M2 9L5 7H20L22 10V17H2Z" fill="url(#paint-ink)" stroke="#38546c" stroke-width="1.25"/><path d="M2 11H22M5 16H19" fill="none" stroke="#374e69" stroke-width="1.25"/><path d="M6 15H18V22H6Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M8 18H16M8 20H14" fill="none" stroke="#657384" stroke-width="1"/><circle cx="18.5" cy="12.8" r="1.1" fill="url(#paint-lime)" stroke="#468447" stroke-width="1.25"/></symbol>
+<symbol id="ic-printer" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M5 9V2H17L20 5V10M17 2V5H20" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M2 9L5 7H20L22 10V17H2Z" fill="url(#paint-ink)" stroke="#38546c" stroke-width="1.25"/><path d="M2 11H22M5 16H19" fill="none" stroke="#374e69" stroke-width="1.25"/><path d="M6 15H18V22H6Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M8 18H16M8 20H14" fill="none" stroke="#657384" stroke-width="1"/><circle cx="18.5" cy="12.8" r="1.1" fill="url(#paint-lime)" stroke="#468447" stroke-width="1.25"/><g transform="translate(11 11) scale(.57)"><path d="M12 1L15 5L20 4V9L23 12L19 15V20L14 19L12 23L9 20L4 20V15L1 12L5 9V4L10 5Z" fill="url(#paint-gold)" stroke="#85570c" stroke-width="1.25"/><circle cx="12" cy="12" r="4" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/></g></symbol>
+<symbol id="ic-zoom" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="7.5" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M15 15L22 22" fill="none" stroke="#284e7e" stroke-width="3.5"/><path d="M6 10H14M10 6V14" fill="none" stroke="#277abe" stroke-width="1.8"/></symbol>
+<symbol id="ic-db" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5V19C5 23 19 23 19 19V5Z" fill="url(#paint-gold)" stroke="#987108" stroke-width="1.25"/><path d="M5 5C5 1 19 1 19 5S5 9 5 5ZM5 11C5 15 19 15 19 11M5 16C5 20 19 20 19 16" fill="url(#paint-gold)" stroke="#a2831a" stroke-width="1.25"/><path d="M8 9V19" fill="none" stroke="#ffffb8" stroke-width="1.25"/></symbol>
+<symbol id="ic-table" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4H21V20H3Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M3 4H21V9H3Z" fill="url(#paint-lime)" stroke="#3c7742" stroke-width="1.25"/><path d="M3 13H21M3 16.5H21M9 9V20M15 9V20" fill="none" stroke="#5985a7" stroke-width="1"/></symbol>
+<symbol id="ic-ai" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19L15 7L18 10L6 22Z" fill="url(#paint-navy)" stroke="#433978" stroke-width="1.25"/><path d="M12 10L15 7L18 10L15 13Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M7 1L8 5L12 6L8 7L7 11L6 7L2 6L6 5Z M19 12L20 15L23 16L20 17L19 20L18 17L15 16L18 15Z M18 1L19 3L22 4L19 5L18 7L17 5L15 4L17 3Z" fill="url(#paint-gold)" stroke="#b77d0c" stroke-width="0.9"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10V21H19V10L12 5Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M1 11L12 2L23 11L21 13L12 6L3 13Z" fill="url(#paint-red)" stroke="#923e30" stroke-width="1.25"/><path d="M10 21V14H15V21Z" fill="url(#paint-gold)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-studio" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4H19V20H2Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M2 4H19V8H2Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/><path d="M5 11H13M5 14H8" fill="none" stroke="#38546c" stroke-width="1.25"/><path d="M8 21L9 17L20 6L23 9L12 20Z M9 17L12 20M17 9L20 12" fill="url(#paint-gold)" stroke="#795426" stroke-width="1.25"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2H15L16 5L19 4L22 9L19 12L22 15L19 20L16 19L15 22H9L8 19L5 20L2 15L5 12L2 9L5 4L8 5Z" fill="url(#paint-silver)" stroke="#38546c" stroke-width="1.25"/><circle cx="12" cy="12" r="5" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/><circle cx="12" cy="12" r="2" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="url(#paint-sky)" stroke="#235087" stroke-width="1.25"/><text x="6.9" y="18" font-size="17" font-family="Arial,sans-serif" font-weight="bold" fill="#ffffff">?</text></symbol>
+<symbol id="ic-theme" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="url(#paint-gold)" stroke="#996a1c" stroke-width="1.25"/><path d="M14 2C5 4 7 19 21 15C17 25 3 23 2 12C2 5 7 1 14 2Z" fill="url(#paint-navy)" stroke="#434978" stroke-width="1.25"/></symbol>
+<symbol id="ic-account" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21Q3 12 11 12Q19 12 19 21Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/><circle cx="11" cy="7.5" r="5" fill="url(#paint-gold)" stroke="#93622b" stroke-width="1.25"/><path d="M5.9 7Q5 0 11 2Q17 1 16 7Q13 6 11 5Q9 7 6 7Z" fill="#9b5c2b" stroke="#604321" stroke-width="1.25"/><circle cx="18.5" cy="17" r="4.1" fill="url(#paint-lime)" stroke="#3b7133" stroke-width="1.25"/><path d="M16.5 17L18 18.5L20.5 15.5" fill="none" stroke="#275c30" stroke-width="1.25"/></symbol>
+<symbol id="ic-select" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M4 2L19 14L12 14L16 21L13 22L9 15L4 20Z" fill="url(#paint-paper)" stroke="#233747" stroke-width="1.25"/></symbol>
+<symbol id="ic-text" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21L10 3H14L22 21H17L15.6 17H8.4L7 21ZM9.4 14H14.6L12 7Z" fill="url(#paint-aqua)" stroke="#1d6b9a" stroke-width="1"/></symbol>
+<symbol id="ic-barcode" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H22V19H2Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M5 8V16M10 8V16M15 8V16M19 8V16" fill="none" stroke="#172c44" stroke-width="1.3"/><path d="M7.5 8V16M12.5 8V16M17 8V16" fill="none" stroke="#142136" stroke-width="1.9"/></symbol>
+<symbol id="ic-qr" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2H22V22H2Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M5 5H10V10H5ZM14 5H19V10H14ZM5 14H10V19H5ZM13 14H16V17H19M14 19H15M19 13V14" fill="none" stroke="#18324a" stroke-width="2.2"/></symbol>
+<symbol id="ic-picture" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3H22V21H2Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/><circle cx="7" cy="8" r="2.2" fill="url(#paint-gold)" stroke="#f8ea83" stroke-width="1.25"/><path d="M3 17L9 11L12 14L16 10L21 14V20H3Z" fill="url(#paint-lime)" stroke="#40804a" stroke-width="1"/></symbol>
+<symbol id="ic-rect" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H22V19H2Z" fill="none" stroke="currentColor" stroke-width="1.55"/></symbol>
+<symbol id="ic-line" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12H22" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="ic-ellipse" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12A10 7 0 1 0 22 12A10 7 0 1 0 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="ic-counter" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M1 4H23V20H1Z" fill="url(#paint-navy)" stroke="#34488d" stroke-width="1.25"/><text x="3" y="15.5" font-size="10" font-family="Arial,sans-serif" font-weight="bold" fill="white">123</text></symbol>
+<symbol id="ic-logo" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3H22V21H2Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/><text x="3" y="16" font-size="12" font-family="Arial,sans-serif" font-weight="bold" fill="#123965">AS</text></symbol>
+<symbol id="ic-props" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4H21V20H3Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M3 4H21V8H3Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/><path d="M4 12H20M4 16H20M10 8V20" fill="none" stroke="#93acc4" stroke-width="1.25"/><path d="M5 10H8M5 14H8M5 18H8" fill="none" stroke="#46813a" stroke-width="1.7"/></symbol>
+<symbol id="ic-layers" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M1 15L12 21L23 15L12 9Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/><path d="M1 11L12 17L23 11L12 5Z" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M1 7L12 13L23 7L12 1Z" fill="url(#paint-lime)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-library" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4H8V21H2Z" fill="url(#paint-navy)" stroke="#38546c" stroke-width="1.25"/><path d="M8 3H14V21H8Z" fill="url(#paint-lime)" stroke="#38546c" stroke-width="1.25"/><path d="M14 5L19 4L23 20L18 21Z" fill="url(#paint-gold)" stroke="#38546c" stroke-width="1.25"/><path d="M3 8H7M9 7H13M16 9L19 8M3 17H7M9 17H13M18 17L21 16" fill="none" stroke="#f6fbff" stroke-width="1.25"/></symbol>
+<symbol id="ic-delete" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6L7 3L12 9L17 3L20 6L15 12L20 18L17 21L12 15L7 21L4 18L9 12Z" fill="url(#paint-red)" stroke="#963837" stroke-width="1.25"/></symbol>
+<symbol id="ic-up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12L12 2L21 12H16V21H8V12Z" fill="url(#paint-lime)" stroke="#397840" stroke-width="1.25"/></symbol>
+<symbol id="ic-down" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(180 12 12)"><path d="M3 12L12 2L21 12H16V21H8V12Z" fill="url(#paint-lime)" stroke="#397840" stroke-width="1.25"/></g></symbol>
+<symbol id="ic-rotate" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7A8 8 0 1 1 5 15H8A5 5 0 1 0 10 9L13 12H3V2Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-fit" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9V3H8M16 3H22V9M22 15V21H16M8 21H2V15" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 7H18V17H6Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-theme-light" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="url(#paint-gold)" stroke="#996a1c" stroke-width="1.25"/><path d="M14 2C5 4 7 19 21 15C17 25 3 23 2 12C2 5 7 1 14 2Z" fill="url(#paint-navy)" stroke="#434978" stroke-width="1.25"/></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M6 19C0 19 0 10 6 10C6 2 18 1 18 10C24 9 25 19 19 19Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 17V22H22V17H19V19H5V17Z" fill="url(#paint-silver)" stroke="#38546c" stroke-width="1.25"/><path d="M9 2H15V10H20L12 18L4 10H9Z" fill="url(#paint-lime)" stroke="#467736" stroke-width="1.25"/></symbol>
+<symbol id="ic-refresh" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12A10 10 0 0 1 19 5L22 2V11H13L16 8A6.3 6.3 0 0 0 5 12Z M22 12A10 10 0 0 1 5 19L2 22V13H11L8 16A6.3 6.3 0 0 0 19 12Z" fill="url(#paint-lime)" stroke="#337849" stroke-width="1.25"/></symbol>
+<symbol id="ic-mic" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11C5 21 19 21 19 11M12 18V22M8 22H16" fill="none" stroke="currentColor" stroke-width="1.65"/><path d="M8 6C8 1 16 1 16 6V12C16 17 8 17 8 12Z" fill="url(#paint-sky)" stroke="#38546c" stroke-width="1.25"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="7.5" fill="url(#paint-paper)" stroke="#38546c" stroke-width="1.25"/><path d="M15 15L22 22" fill="none" stroke="#284e7e" stroke-width="3.5"/></symbol>
+<symbol id="ic-left" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21M3 12H21M3 19H21M3 8.5h10M3 15.5h10" fill="none" stroke="currentColor" stroke-width="1.85"/></symbol>
+<symbol id="ic-pos-left" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 1V23" fill="none" stroke="#396384" stroke-width="1.7"/><path d="M3 4h10v6h-10Z" fill="url(#paint-lime)" stroke="#357d40" stroke-width="1.25"/><path d="M3 13h16v7h-16Z" fill="url(#paint-sky)" stroke="#3973a2" stroke-width="1.25"/></symbol>
+<symbol id="ic-pos-top" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(90 12 12)"><path d="M3 1V23" fill="none" stroke="#396384" stroke-width="1.7"/><path d="M3 4h10v6h-10Z" fill="url(#paint-lime)" stroke="#357d40" stroke-width="1.25"/><path d="M3 13h16v7h-16Z" fill="url(#paint-sky)" stroke="#3973a2" stroke-width="1.25"/></g></symbol>
+<symbol id="ic-center" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21M3 12H21M3 19H21M7 8.5h10M7 15.5h10" fill="none" stroke="currentColor" stroke-width="1.85"/></symbol>
+<symbol id="ic-pos-center" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1V23" fill="none" stroke="#396384" stroke-width="1.7"/><path d="M7 4h10v6h-10Z" fill="url(#paint-lime)" stroke="#357d40" stroke-width="1.25"/><path d="M4 13h16v7h-16Z" fill="url(#paint-sky)" stroke="#3973a2" stroke-width="1.25"/></symbol>
+<symbol id="ic-pos-middle" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(90 12 12)"><path d="M12 1V23" fill="none" stroke="#396384" stroke-width="1.7"/><path d="M7 4h10v6h-10Z" fill="url(#paint-lime)" stroke="#357d40" stroke-width="1.25"/><path d="M4 13h16v7h-16Z" fill="url(#paint-sky)" stroke="#3973a2" stroke-width="1.25"/></g></symbol>
+<symbol id="ic-right" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21M3 12H21M3 19H21M11 8.5h10M11 15.5h10" fill="none" stroke="currentColor" stroke-width="1.85"/></symbol>
+<symbol id="ic-pos-right" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M21 1V23" fill="none" stroke="#396384" stroke-width="1.7"/><path d="M11 4h10v6h-10Z" fill="url(#paint-lime)" stroke="#357d40" stroke-width="1.25"/><path d="M5 13h16v7h-16Z" fill="url(#paint-sky)" stroke="#3973a2" stroke-width="1.25"/></symbol>
+<symbol id="ic-pos-bottom" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(90 12 12)"><path d="M21 1V23" fill="none" stroke="#396384" stroke-width="1.7"/><path d="M11 4h10v6h-10Z" fill="url(#paint-lime)" stroke="#357d40" stroke-width="1.25"/><path d="M5 13h16v7h-16Z" fill="url(#paint-sky)" stroke="#3973a2" stroke-width="1.25"/></g></symbol>
+</defs></svg>
+
+<header class="app-chrome">
+ <div class="classic-title" id="formatDrop">
+ <img src="icon.svg" alt="" width="21" height="21"><strong>ASLabel360 PRO AI</strong><span class="build-number">1.1.5</span>
+ <span class="document-name">— [<span id="formatTitle">Formato sin nombre</span>]</span>
+ <div class="title-actions">
+ <a id="adminLink" href="admin/index.html" target="_blank" rel="noopener" hidden>Administrador</a><button id="licenseBadge" type="button" title="Estado y gestión de licencia">Licencia</button><span id="session">Modo local</span>
+ <button type="button" id="accessCloud" data-open="account" aria-label="Cuenta de Google" title="Cuenta de Google"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-account"></use></svg></button>
+ <button type="button" id="toggleTheme" title="Cambiar tema"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-theme"></use></svg><span>Tema oscuro</span></button>
+ <button type="button" data-classic="help" aria-label="Ayuda" title="Ayuda"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-help"></use></svg></button>
+ <button type="button" id="fullScreen" aria-label="Pantalla completa" title="Pantalla completa"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-fit"></use></svg></button>
+ </div>
+ </div>
+ <div aria-label="Menú principal" class="designer-menu"><details><summary>Archivo</summary><div><button data-command="new" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-new"></use></svg><span>Nuevo</span><kbd>Ctrl+N</kbd></button><button data-command="openFormatFile" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg><span>Abrir</span><kbd>Ctrl+O</kbd></button><button data-command="saveTemplate" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg><span>Guardar</span><kbd>Ctrl+S</kbd></button><button data-command="saveTemplateAs" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg><span>Guardar como…</span><kbd>Ctrl+Mayús+S</kbd></button><button data-command="downloadFormat" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg><span>Guardar archivo .asl360</span></button><button data-drawer="library" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-library"></use></svg><span>Biblioteca de formatos</span></button><button data-command="exportSVG" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span>Exportar SVG</span></button><button data-command="exportPNG" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-picture"></use></svg><span>Exportar PNG</span></button><button data-open="print" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Imprimir</span><kbd>Ctrl+P</kbd></button><button data-command="sample" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><span>Ejemplo de etiqueta</span></button></div></details><details><summary>Edición</summary><div><button data-command="undo" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-undo"></use></svg><span>Deshacer</span><kbd>Ctrl+Z</kbd></button><button data-command="redo" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg><span>Rehacer</span><kbd>Ctrl+Y</kbd></button><button data-command="duplicateObject" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-copy"></use></svg><span>Duplicar elemento</span></button><button data-classic="delete" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-delete"></use></svg><span>Eliminar elemento</span><kbd>Supr</kbd></button><button type="button" data-classic="cut" aria-label="Cortar" title="Cortar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-cut"></use></svg><span>Cortar</span><kbd>Ctrl+X</kbd></button><button type="button" data-classic="copy" aria-label="Copiar" title="Copiar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-copy"></use></svg><span>Copiar</span><kbd>Ctrl+C</kbd></button><button type="button" data-classic="paste" aria-label="Pegar" title="Pegar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-paste"></use></svg><span>Pegar</span><kbd>Ctrl+V</kbd></button></div></details><details><summary>Ver</summary><div><button data-zoom="0" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-zoom"></use></svg><span>Ajustar a ventana</span></button><button data-zoom="100" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-zoom"></use></svg><span>Zoom 100 %</span></button><button data-zoom="200" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-zoom"></use></svg><span>Zoom 200 %</span></button><button data-drawer="properties" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-props"></use></svg><span>Propiedades</span></button><button data-classic="theme" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-theme"></use></svg><span>Cambiar tema</span></button><button type="button" data-drawer="layers" aria-label="Capas" title="Capas"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span>Capas</span></button></div></details><details><summary>Objeto</summary><div><button data-tool="text" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-text"></use></svg><span>Texto</span></button><button data-tool="barcode" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-barcode"></use></svg><span>Código de barras</span></button><button data-tool="qr" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-qr"></use></svg><span>Código QR</span></button><button data-command="addImage" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-picture"></use></svg><span>Imagen</span></button><button data-tool="rect" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-rect"></use></svg><span>Rectángulo</span></button><button data-tool="line" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-line"></use></svg><span>Línea</span></button><button data-tool="ellipse" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ellipse"></use></svg><span>Elipse</span></button><button data-tool="counter" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-counter"></use></svg><span>Contador</span></button><button type="button" data-tool="logo" aria-label="Logotipo" title="Logotipo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-logo"></use></svg><span>Logotipo</span></button></div></details><details><summary aria-label="Base de datos"><span class="wide-text">Base de datos</span><span class="mobile-only">Datos</span></summary><div><button data-source-panel="" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg><span>Cargar fuente</span></button><button data-open="data" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg><span>Datos variables</span></button></div></details><details><summary aria-label="Herramientas"><span class="wide-text">Herramientas</span><span class="mobile-only">Herram.</span></summary><div><button class="open-printer" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg><span>Configurar etiqueta e impresora</span></button><button data-open="ai" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg><span>Agente IA</span></button><button data-open="settings" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg><span>Fuentes y configuración</span></button></div></details><details><summary>Ventana</summary><div><button data-drawer="library" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-library"></use></svg><span>Biblioteca de formatos</span></button><button data-drawer="properties" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-props"></use></svg><span>Propiedades</span></button><button data-open="home" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-home"></use></svg><span>Inicio y formatos</span></button><button type="button" data-open="studio" aria-label="Diseñador" title="Diseñador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Diseñador</span></button><button type="button" data-open="data" aria-label="Datos variables" title="Datos variables"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg><span>Datos variables</span></button><button type="button" data-open="print" aria-label="Impresión" title="Impresión"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Impresión</span></button><button type="button" data-open="ai" aria-label="Agente IA" title="Agente IA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg><span>Agente IA</span></button><button type="button" data-open="settings" aria-label="Configuración" title="Configuración"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg><span>Configuración</span></button></div></details><details><summary>Ayuda</summary><div><button data-classic="help" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-help"></use></svg><span>Uso del diseñador</span></button><button data-open="account" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-account"></use></svg><span>Cuenta Google</span></button></div></details></div>
+ <div class="classic-bar tools">
+  <div class="tools-strip">
+   <span class="grip"></span><button type="button" data-command="new" aria-label="Nuevo" title="Nuevo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-new"></use></svg></button><button type="button" data-command="openFormatFile" aria-label="Abrir archivo" title="Abrir archivo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg></button><button type="button" data-command="saveTemplate" aria-label="Guardar" title="Guardar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg></button><i></i>
+   <div class="edit-only"><button type="button" data-classic="cut" aria-label="Cortar" title="Cortar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-cut"></use></svg></button><button type="button" data-classic="copy" aria-label="Copiar" title="Copiar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-copy"></use></svg></button><button type="button" data-classic="paste" aria-label="Pegar" title="Pegar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-paste"></use></svg></button><i></i><button type="button" data-command="undo" aria-label="Deshacer" title="Deshacer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-undo"></use></svg></button><button type="button" data-command="redo" aria-label="Rehacer" title="Rehacer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-redo"></use></svg></button><i></i></div>
+   <button type="button" class="open-printer" aria-label="Configurar impresora" title="Configurar impresora"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg></button>
+   <div class="edit-only zoom-pick"><label for="editorZoom" title="Zoom"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-zoom"></use></svg></label><select aria-label="Zoom del diseñador" title="Zoom del diseñador" id="editorZoom"><option value="0">Ajustar</option><option value="50">50 %</option><option value="100">100 %</option><option value="150">150 %</option><option value="200">200 %</option></select></div>
+   <i></i>
+  </div>
+  <nav id="nav" aria-label="Módulos"><button type="button" data-tab="home" aria-controls="home" aria-label="Inicio" title="Inicio"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-home"></use></svg><span>Inicio</span></button><button type="button" data-tab="studio" aria-controls="studio" aria-label="Diseñador" title="Diseñador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Diseñador</span></button><button type="button" data-tab="data" aria-controls="data" aria-label="Base de datos" title="Base de datos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg><span>Base de datos</span></button><button type="button" data-tab="print" aria-controls="print" aria-label="Imprimir" title="Imprimir"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Imprimir</span></button><button type="button" data-tab="ai" aria-controls="ai" aria-label="Agente IA" title="Agente IA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg><span>Agente IA</span></button><button type="button" data-tab="settings" aria-controls="settings" aria-label="Configuración" title="Configuración"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg><span>Configuración</span></button></nav>
+ </div>
+</header>
+<main id="main">
+
+
+<section class="tab" id="account">
+ <div class="login-pane">
+ <div class="dialog-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-account"></use></svg><h1 id="accountTitle">Acceso a ASLabel360 PRO AI</h1></div>
+ <div class="login-grid">
+ <div class="login-options">
+ <div class="product"><img src="icon.svg" alt="" width="44" height="44"><div><strong>ASLabel360 PRO AI</strong><p>Diseño e impresión de etiquetas</p></div></div>
+ <div id="accountSignIn">
+ <p>Abre tus formatos en la nube con tu cuenta de Google.</p>
+ <button class="account-google" id="googleLogin" type="button">
+<svg aria-hidden="true" focusable="false" height="19" viewBox="0 0 48 48" width="19">
+<path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.2H24v8h11a9.4 9.4 0 0 1-4.1 6.2v5.2h6.7c3.9-3.6 6-8.8 6-15.2Z" fill="#4285F4"></path>
+<path d="M24 44c5.4 0 10-1.8 13.3-4.9l-6.7-5.2c-1.8 1.2-4.1 2-6.6 2-5.2 0-9.7-3.5-11.3-8.2l-6.9 5.4A20 20 0 0 0 24 44Z" fill="#34A853"></path>
+<path d="M12.7 27.7a12 12 0 0 1 0-7.4l-6.9-5.4a20 20 0 0 0 0 18.2l6.9-5.4Z" fill="#FBBC05"></path>
+<path d="M24 12.1c2.9 0 5.5 1 7.6 3l5.8-5.8A19.5 19.5 0 0 0 24 4 20 20 0 0 0 5.8 14.9l6.9 5.4c1.6-4.7 6.1-8.2 11.3-8.2Z" fill="#EA4335"></path>
+</svg>
+        Continuar con Google
+      </button>
+ </div>
+ <hr>
+ <p>Los archivos locales están disponibles después de validar tu cuenta.</p>
+ <button type="button" id="localAccess" class="primary" aria-label="Volver al diseñador" title="Volver al diseñador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Volver al diseñador</span></button>
+ <p aria-live="polite" class="account-message" hidden="" id="accountStatus" role="status"></p>
+ </div>
+ <div class="login-sample"><div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><strong>Formatos de ejemplo</strong>
+ <select id="examplePicker" aria-label="Vista previa de ejemplos"><option value="delivery">Despacho</option><option value="coffee">Producto</option><option value="shelf">Ubicación</option></select></div>
+ <div class="mat "><div class="sheet-view" id="accountPreview"></div></div><div class="footbar"><span id="exampleSize"></span><button type="button" id="useExample" aria-label="Editar ejemplo" title="Editar ejemplo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Editar ejemplo</span></button></div></div>
+ </div>
+ <div class="footbar"><span>Servicios Alejandro Silva EIRL</span><span>Versión 1.1.5</span></div>
+ </div>
+</section>
+
+<section class="tab" id="home" hidden>
+ <div class="contextbar"><h1><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-home"></use></svg>Inicio</h1><div class="actions"><button type="button" data-drawer="library" aria-label="Biblioteca de formatos" title="Biblioteca de formatos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-library"></use></svg><span>Biblioteca de formatos</span></button><button type="button" class="open-printer" aria-label="Configurar impresora" title="Configurar impresora"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg><span>Configurar impresora</span></button></div></div>
+ <div class="split home-space">
+  <aside class="rail" id="homeFormatDrop">
+   <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg>Archivo</h2>
+   <div class="rail-actions">
+   <button type="button" id="homeNew" aria-label="Nueva etiqueta…" title="Nueva etiqueta…"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-new"></use></svg><span>Nueva etiqueta…</span></button>
+   <button type="button" id="homeOpenFormat" aria-label="Abrir archivo .asl360…" title="Abrir archivo .asl360…"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg><span>Abrir archivo .asl360…</span></button>
+   <button type="button" data-open="ai" aria-label="Crear con el agente IA" title="Crear con el agente IA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg><span>Crear con el agente IA</span></button>
+   <p>También puedes arrastrar aquí un archivo de etiqueta.</p></div>
+   <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-library"></use></svg>Mis formatos locales</h2>
+   <div id="recentDesigns"></div>
+   <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-copy"></use></svg>Plantillas de ejemplo</h2>
+   <div id="examplesList"></div>
+  </aside>
+  <section class="viewer">
+   <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><strong id="homeLabelName">Etiqueta actual</strong><span id="homeLabelMeta"></span></div>
+   <div class="mat "><div class="sheet-view" id="homePreview" title="Abrir en el diseñador"></div></div>
+   <div class="footbar"><span id="homeNote"></span><div class="actions"><button type="button" id="homeEdit" class="primary" aria-label="Abrir en el diseñador" title="Abrir en el diseñador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Abrir en el diseñador</span></button><button type="button" id="homePrint" aria-label="Imprimir…" title="Imprimir…"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Imprimir…</span></button></div></div>
+  </section>
+ </div>
+</section>
+
+<section class="tab" id="studio" hidden>
+ <h1 class="sr-only">Diseñador de etiquetas</h1>
+ <div class="classic-bar format-toolbar">
+ <span class="grip"></span><label>Orientación<select id="labelOrientation" title="Orientación de la hoja"><option value="portrait">Vertical</option><option value="landscape" selected>Horizontal</option><option value="square" disabled>Cuadrada</option></select></label><i></i>
+ <button type="button" id="classicSelection" title="Mostrar propiedades del objeto" data-drawer="properties"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-props"></use></svg><span id="classicToolName">Seleccionar</span></button><i></i>
+ <select id="classicFont" aria-label="Fuente"></select>
+ <input aria-label="Tamaño de fuente en puntos" id="classicSize" max="283" min="1.5" step="0.1" title="Tamaño de fuente en puntos" type="number"><span>pt</span>
+ <button data-classic="bigger" aria-label="Aumentar tamaño" title="Aumentar tamaño">A<sup>+</sup></button><button data-classic="smaller" aria-label="Reducir tamaño" title="Reducir tamaño">A<sup>−</sup></button><i></i>
+ <button data-style="bold" title="Negrita"><b>B</b></button><button data-style="italic" title="Cursiva"><em>I</em></button><button data-style="underline" title="Subrayado"><u>U</u></button><i></i>
+ <button type="button" data-align="left" aria-label="Izquierda" title="Izquierda"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-left"></use></svg></button><button type="button" data-align="center" aria-label="Centro" title="Centro"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-center"></use></svg></button><button type="button" data-align="right" aria-label="Derecha" title="Derecha"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-right"></use></svg></button><i></i>
+ <label>Ancho <input id="dw" max="500" min="5" step="0.1" type="number"></label><label>Alto <input id="dh" max="500" min="5" step="0.1" type="number"></label><span>mm</span><label title="Fondo de etiqueta"><input aria-label="Fondo de etiqueta" id="dbg" type="color"></label><label title="Ajustar a pasos de 0,5 mm"><input id="snap" type="checkbox"> Cuadrícula</label>
+ </div>
+ <div class="classic-workspace">
+ <aside class="classic-toolbox" aria-label="Herramientas de objetos"><div class="crossgrip"></div>
+ <button type="button" data-tool="select" aria-label="Seleccionar" title="Seleccionar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-select"></use></svg><span>Seleccionar</span></button><button type="button" data-tool="text" aria-label="Texto" title="Texto"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-text"></use></svg><span>Texto</span></button><button type="button" data-tool="barcode" aria-label="Código de barras" title="Código de barras"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-barcode"></use></svg><span>Código de barras</span></button><button type="button" data-tool="qr" aria-label="Código QR" title="Código QR"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-qr"></use></svg><span>Código QR</span></button><button type="button" data-command="addImage" aria-label="Imagen" title="Imagen"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-picture"></use></svg><span>Imagen</span></button><hr><button type="button" data-tool="rect" aria-label="Rectángulo" title="Rectángulo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-rect"></use></svg><span>Rectángulo</span></button><button type="button" data-tool="line" aria-label="Línea" title="Línea"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-line"></use></svg><span>Línea</span></button><button type="button" data-tool="ellipse" aria-label="Elipse" title="Elipse"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ellipse"></use></svg><span>Elipse</span></button><hr><button type="button" data-tool="counter" aria-label="Contador" title="Contador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-counter"></use></svg><span>Contador</span></button><button type="button" data-tool="logo" aria-label="Logotipo" title="Logotipo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-logo"></use></svg><span>Logotipo</span></button><hr>
+ <button type="button" data-source-panel aria-label="Vincular datos" title="Vincular datos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg><span>Vincular datos</span></button>
+ <button type="button" data-drawer="library" aria-label="Biblioteca" title="Biblioteca"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-library"></use></svg><span>Biblioteca</span></button>
+ <button type="button" data-drawer="layers" aria-label="Capas" title="Capas"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span>Capas</span></button>
+ <button type="button" data-drawer="properties" aria-label="Propiedades" title="Propiedades"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-props"></use></svg><span>Propiedades</span></button>
+ </aside>
+ <div class="classic-canvas"><div class="drawing-scroll"><div id="drawingFrame"><div class="ruler-corner">mm</div><div aria-hidden="true" id="rulerTop"></div><div aria-hidden="true" id="rulerLeft"></div><div id="board"><svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg></div></div></div></div>
+ <aside class="classic-drawer" hidden="" id="classicDrawer"><div class="drawer-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-props"></use></svg><strong id="drawerTitle">Propiedades</strong><button id="closeClassicDrawer" title="Cerrar">×</button></div><div id="classicProperties"><div id="props">Selecciona un elemento.</div></div><div hidden="" id="classicLayers"><div id="layers"></div></div><div hidden="" id="classicLibrary"><label>Ubicación<select id="templateMode"><option value="local">En este navegador</option><option value="cloud">Supabase</option></select></label><select aria-label="Formatos guardados" id="templates"><option value="">Selecciona...</option></select><div class="actions"><button id="loadTemplate"><span class="button-text">Abrir</span></button><button id="deleteTemplate"><span class="button-text">Eliminar</span></button></div><label><input checked id="downloadOnSave" type="checkbox"> Descargar al guardar</label><p class="muted" id="formatStatus">Formato editable · .asl360</p></div></aside>
+ <aside aria-label="Posición y capas" class="classic-right">
+ <div class="crossgrip"></div><button type="button" data-drawer="properties" aria-label="Propiedades del objeto" title="Propiedades del objeto"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-props"></use></svg></button><hr>
+ <button type="button" data-position="left" aria-label="Alinear al borde izquierdo" title="Alinear al borde izquierdo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-pos-left"></use></svg></button><button type="button" data-position="center" aria-label="Centrar horizontalmente" title="Centrar horizontalmente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-pos-center"></use></svg></button><button type="button" data-position="right" aria-label="Alinear al borde derecho" title="Alinear al borde derecho"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-pos-right"></use></svg></button><button type="button" data-position="top" aria-label="Alinear al borde superior" title="Alinear al borde superior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-pos-top"></use></svg></button><button type="button" data-position="middle" aria-label="Centrar verticalmente" title="Centrar verticalmente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-pos-middle"></use></svg></button><button type="button" data-position="bottom" aria-label="Alinear al borde inferior" title="Alinear al borde inferior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-pos-bottom"></use></svg></button><hr>
+ <button type="button" data-classic="rotate" aria-label="Girar 90°" title="Girar 90°"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-rotate"></use></svg></button>
+ <button type="button" data-classic="up" aria-label="Subir capa" title="Subir capa"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-up"></use></svg></button><button type="button" data-classic="down" aria-label="Bajar capa" title="Bajar capa"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-down"></use></svg></button>
+ <button type="button" data-command="duplicateObject" aria-label="Duplicar" title="Duplicar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-copy"></use></svg></button><button type="button" data-classic="delete" aria-label="Eliminar objeto" title="Eliminar objeto"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-delete"></use></svg></button><hr>
+ <button type="button" data-drawer="layers" aria-label="Capas" title="Capas"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></button><button type="button" data-drawer="library" aria-label="Biblioteca" title="Biblioteca"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-library"></use></svg></button>
+ </aside>
+ </div>
+ <div class="classic-engine-controls" hidden=""><button id="new"><span class="button-text">Nuevo</span></button><button aria-label="Deshacer" id="undo"><span class="button-text">Deshacer</span></button><button aria-label="Rehacer" id="redo"><span class="button-text">Rehacer</span></button><button class="primary" id="saveTemplate"><span class="button-text">Guardar</span></button><button id="openFormatFile">Abrir archivo de formato</button><button id="downloadFormat">Guardar archivo editable</button><button id="saveTemplateAs">Guardar como nuevo</button><button id="sample">Ejemplo</button><button id="duplicateObject">Duplicar elemento</button><button id="addImage"><span class="button-text">Imagen</span></button><input accept="image/png,image/jpeg,image/webp" hidden="" id="imageFile" type="file"><button id="exportSVG">Exportar SVG</button><button id="exportPNG">Exportar PNG</button><button id="exportDesign"><span class="button-text">Guardar .asl360</span></button><button id="importDesign"><span class="button-text">Abrir archivo</span></button><input accept=".asl360,.json,.label360,.txt,.bin,application/x-aslabel360,application/json,application/octet-stream" hidden="" id="designFile" type="file"></div>
+</section>
+
+
+<section class="tab" id="data" hidden>
+ <div class="contextbar"><h1><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg>Base de datos</h1><div class="actions"><button type="button" data-open="studio" aria-label="Editar etiqueta" title="Editar etiqueta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Editar etiqueta</span></button><button type="button" data-open="print" aria-label="Ir a impresión" title="Ir a impresión"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Ir a impresión</span></button></div></div>
+ <div id="sourceWorkspace" class="split">
+  <aside class="rail">
+   <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg>Archivo local</h2>
+   <div class="pad">
+    <button type="button" id="chooseDataFile" class="primary" aria-label="Seleccionar archivo…" title="Seleccionar archivo…"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg><span>Seleccionar archivo…</span></button><input accept=".xlsx,.csv,.tsv,.json,.sqlite,.sqlite3,.db,.db3" aria-label="Archivo local" hidden="" id="dataFile" type="file">
+    <p>Excel (.xlsx), CSV, TSV, JSON o SQLite.</p>
+    <label hidden="" id="datasetField"><span id="datasetLabel">Hoja o tabla</span><select id="sheetPicker"></select></label>
+    <button type="button" id="exampleData" aria-label="Probar con datos de ejemplo" title="Probar con datos de ejemplo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-table"></use></svg><span>Probar con datos de ejemplo</span></button>
+   </div>
+   <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-cloud"></use></svg>Conexión en línea</h2>
+   <form id="onlineSource" class="pad">
+<label>Tipo de conexión
+          <select id="dataSource">
+<option value="labelas360">AS Label360 en Supabase</option>
+<option value="rest">API REST (JSON)</option>
+<option value="csv">URL de CSV o TSV</option>
+<option value="supabase">Supabase (tabla o vista)</option>
+</select>
+</label>
+<div id="cloudSourceFields">
+<label>Datos de Supabase <select id="cloudDataset"><option value="">Catálogo de productos</option></select></label>
+<div class="actions">
+<button id="cloudDatasetsReload" type="button">Actualizar lista</button>
+<button data-cloud-settings="" type="button">Continuar con Google</button>
+</div>
+</div>
+<label hidden="" id="sourceUrlField">URL de origen <input id="sourceUrl" placeholder="https://ejemplo.cl/api/productos" type="url"></label>
+<div hidden="" id="supabaseFields">
+<label>Tabla o vista <input id="sourceTable" placeholder="productos"></label>
+<label>Clave pública <input autocomplete="off" id="sourceKey" type="password"></label>
+<label hidden><input id="sourceAuth" type="checkbox" disabled></label>
+</div>
+<div hidden="" id="restFields">
+<label>Token de lectura (opcional) <input autocomplete="off" id="sourceToken" type="password"></label>
+</div>
+<button class="primary" id="fetchData" type="submit"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg>Cargar registros</button>
+<p class="muted" id="onlineHint">Usa una URL HTTPS cuyo servidor permita el acceso desde la web (CORS).</p>
+</form>
+  </aside>
+  <div class="viewer source-records">
+   <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-table"></use></svg><strong>Registros</strong><span id="dataInfo"></span></div>
+   <div class="record-tools"><label class="search"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-search"></use></svg><input aria-label="Buscar registros" id="searchData" placeholder="Buscar en la base cargada" type="search"></label>
+   <div class="actions"><button type="button" id="keepData" aria-label="Guardar copia local" title="Guardar copia local"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg><span>Guardar copia local</span></button><button type="button" id="keepCloudData" aria-label="Guardar en Supabase" title="Guardar en Supabase"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-cloud"></use></svg><span>Guardar en Supabase</span></button><button type="button" id="clearData" aria-label="Quitar" title="Quitar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-delete"></use></svg><span>Quitar</span></button></div></div>
+   <p aria-live="polite" hidden="" id="sourceStatus" role="status"></p>
+   <div class="table-area"><div aria-label="Vista de registros" class="scrolltable" id="dataTable" tabindex="0"></div></div>
+   <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-props"></use></svg><strong id="recordTitle">Registro activo</strong><span id="recordNote"></span></div>
+   <div id="recordFields" class="field-map"></div>
+  </div>
+ </div>
+</section>
+
+
+<section class="tab" id="print" hidden>
+ <div class="contextbar"><h1><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg>Impresión</h1><p id="printSummary" role="status"></p><div class="actions"><button type="button" data-source-panel aria-label="Cargar datos" title="Cargar datos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg><span>Cargar datos</span></button><button type="button" data-open="studio" aria-label="Editar etiqueta" title="Editar etiqueta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Editar etiqueta</span></button><button type="button" id="doPrint" class="primary" aria-label="Imprimir / PDF" title="Imprimir / PDF"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Imprimir / PDF</span></button></div></div>
+ <div class="split print-space">
+ <aside class="rail">
+  <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-search"></use></svg><strong>Buscar registros</strong><button aria-controls="printScanVideo" aria-expanded="false" id="printScan" type="button">Escanear código</button></div>
+  <div class="pad print-lookup">
+<video class="scanner-video" hidden="" id="printScanVideo" muted="" playsinline=""></video>
+<div class="lookup-fields">
+<label>Nombre, SKU o código
+        <input autocomplete="off" enterkeyhint="search" id="printSearch" placeholder="Ej. Café o 0001" type="search">
+</label>
+<label>Origen
+        <select id="printSource">
+<option value="data">Base de datos cargada</option>
+</select>
+</label>
+</div>
+<p class="muted">Con un lector USB o Bluetooth, escanea en el buscador.</p>
+<div class="lookup-header">
+<p id="printMatchStatus" role="status"></p>
+<button disabled id="printUseMatches" type="button">Usar resultados</button>
+</div>
+<ul aria-label="Registros encontrados" class="lookup-results" id="printMatches"></ul>
+<div class="actions lookup-pages" hidden="" id="printResultPages">
+<button id="printPrevResults" type="button">Anterior</button>
+<span id="printResultRange"></span>
+<button id="printNextResults" type="button">Siguiente</button>
+</div>
+</div>
+  <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-copy"></use></svg>Lote de impresión</h2>
+  <div class="pad print-work">
+<label class="check"><input disabled id="auditPrint" type="checkbox"> Registrar lote en Supabase</label>
+<p class="muted" id="auditStatus" role="status"></p>
+<label>Registros
+        <select id="printMode">
+<option value="single">Diseño actual / registro activo</option>
+<option value="picked">Registro elegido</option>
+<option value="filtered">Resultados del filtro</option>
+<option value="all">Todos los registros de la base cargada</option>
+<option value="seq">Códigos correlativos</option>
+</select>
+</label>
+<p class="counter-note" hidden="" id="counterPrintInfo"></p>
+<div class="grid2">
+<label>Copias por registro <input id="copies" max="2000" min="1" step="1" type="number" value="1"></label>
+<label>Columna de copias <select id="quantityColumn"></select></label>
+</div>
+<fieldset hidden="" id="serialOptions">
+<legend>Correlativo para el primer QR o código de barras</legend>
+<div class="grid2">
+<label>Prefijo <input id="serialPrefix" value="PROD-"></label>
+<label>Primer número <input id="serialStart" min="0" type="number" value="1"></label>
+<label>Dígitos <input id="serialDigits" max="12" min="1" type="number" value="5"></label>
+</div>
+</fieldset>
+</div>
+  <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg>Impresora y papel</h2>
+  <div class="pad paper-settings"><p class="muted" id="printerSummary"></p>
+<div class="actions"><button type="button" class="open-printer" aria-label="Configurar impresora…" title="Configurar impresora…"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg><span>Configurar impresora…</span></button></div>
+<div class="grid2"><label>Formato<select id="paperPreset"><option value="A4">A4 (210 × 297)</option><option value="Carta">Carta (215,9 × 279,4)</option><option value="Rollo">Rollo / 1 etiqueta por página</option><option value="Custom">Personalizado</option></select></label><label>Posición inicial<input id="startAt" min="1" type="number" value="1"></label></div>
+<div class="grid2"><label>Orientación<select id="paperOrientation" title="Orientación de la hoja"><option value="portrait" selected>Vertical</option><option value="landscape">Horizontal</option><option value="square" disabled>Cuadrada</option></select></label><p class="muted" id="paperOrientationHint">Orientación de la hoja completa, sin modificar la etiqueta.</p></div><details id="paperDetails"><summary>Medidas, márgenes y distribución</summary><div class="grid2" id="paperFields"></div></details>
+<p>Imprime a escala 100 % sin encabezados ni pies de página.</p>
+<details><summary>Salida directa y comandos</summary><p>Usa un perfil compatible y el puente local para enviar a la impresora.</p>
+<div class="actions"><button id="exportZpl" type="button">Exportar comandos / PRN</button><button id="directPrint" type="button">Imprimir directamente</button></div></details><details class="history" id="cloudPrintHistory">
+<summary>Historial de lotes en Supabase</summary>
+<div class="actions"><button id="reloadCloudJobs" type="button">Actualizar historial</button>
+<button data-cloud-settings="" type="button">Continuar con Google</button></div>
+<p class="muted" id="cloudHistoryStatus" role="status"></p>
+<div class="cloud-jobs" id="cloudJobs"></div>
+<div class="scrolltable" hidden="" id="cloudJobDetail"></div>
+</details></div>
+ </aside>
+ <div class="viewer preview-panel">
+  <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-zoom"></use></svg><strong>Vista previa</strong><span id="previewMeasure"></span><div class="actions preview-paging" hidden="" id="previewPaging">
+<button aria-label="Página anterior" id="printPrevPage" type="button">‹</button>
+<span id="printPageIndicator"></span>
+<button aria-label="Página siguiente" id="printNextPage" type="button">›</button>
+</div>
+  <select id="printZoom" aria-label="Zoom de impresión"><option value="1">Ajustar</option><option value="1.5">150 %</option><option value="2">200 %</option><option value="3">300 %</option></select></div>
+  <p class="muted" hidden="" id="printBindingHint">Vincula los campos de la etiqueta a las columnas del registro en el Editor.</p>
+  <div class="mat" id="printPreview"></div>
+ </div>
+ </div>
+</section>
+
+<section class="tab" id="ai" hidden>
+ <div class="contextbar"><h1><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg>Agente de diseño</h1><span id="aiEngineLabel">Modo local · sin consumo de API</span><div class="actions"><button type="button" data-config="engine" aria-label="Configurar servicio IA" title="Configurar servicio IA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg><span>Configurar servicio IA</span></button></div></div>
+ <div class="split ai-space">
+ <aside class="rail">
+ <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg>Instrucciones</h2>
+ <div class="pad">
+ <label>Motor <select id="aiMode"><option value="local">Asistente local (reglas)</option><option value="remote">IA generativa (servicio configurado)</option></select></label><label>Operación <select id="aiOperation"><option value="create">Crear desde cero</option><option value="revise">Refinar último borrador / diseño actual</option></select></label><label>Tu instrucción<textarea id="prompt" maxlength="3000" placeholder='Ej. Etiqueta 100 x 50 mm, producto "Café Premium", precio $4.990, código de barras y QR.' rows="4"></textarea></label>
+ <div class="actions"><button type="button" id="voice" aria-label="Dictar" title="Dictar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-mic"></use></svg><span>Dictar</span></button><button type="button" id="generate" class="primary" aria-label="Generar diseño" title="Generar diseño"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg><span>Generar diseño</span></button></div>
+ <p class="muted" id="aiStatus" role="status"></p>
+ <p id="aiNotice">El asistente local usa reglas y funciona sin conexión.</p></div>
+ <h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-copy"></use></svg>Ejemplos para editar</h2>
+ <div class="pad"><div class="ai-examples"><button class="example">Etiqueta 80 x 50 mm, producto "Café Premium", precio $4.990, código de barras y QR</button><button class="example">Etiqueta 100 x 60 mm, producto "Despacho", SKU, bodega y contador 1 a 20</button><button class="example">Etiqueta 50 x 50 mm, producto "Gracias por tu compra", QR, colores negro y blanco</button></div></div>
+ </aside>
+ <div class="viewer ai-result">
+ <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-zoom"></use></svg><strong id="aiHeading">Etiqueta actual</strong><span id="aiDimensions"></span><button type="button" id="openDesign" class="primary" disabled aria-label="Abrir en editor" title="Abrir en editor"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Abrir en editor</span></button></div>
+ <div class="mat "><div class="sheet-view" id="aiPreview"></div></div>
+ <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><strong>Historial de instrucciones</strong></div>
+ <div class="ai-conversation" id="aiConversation" aria-live="polite"><p>Elige un ejemplo o escribe una instrucción. Después de generar el borrador, puedes pedir más cambios.</p></div>
+ </div>
+ </div>
+</section>
+
+<section class="tab" id="settings" hidden>
+<div class="contextbar"><h1><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg>Configuración</h1><div class="actions"><button type="button" data-open="studio" aria-label="Volver al diseñador" title="Volver al diseñador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-studio"></use></svg><span>Volver al diseñador</span></button></div></div>
+<div class="settings-space">
+ <aside class="rail"><h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg>Categorías</h2><div class="settings-nav"><button type="button" data-pref="fonts" aria-controls="prefs-fonts" aria-label="Fuentes y tamaños" title="Fuentes y tamaños"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-text"></use></svg><span>Fuentes y tamaños</span></button><button type="button" data-pref="device" aria-controls="prefs-device" aria-label="Impresora y papel" title="Impresora y papel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg><span>Impresora y papel</span></button><button type="button" data-pref="user" aria-controls="prefs-user" aria-label="Mi cuenta" title="Mi cuenta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-account"></use></svg><span>Mi cuenta</span></button><button type="button" data-pref="engine" aria-controls="prefs-engine" aria-label="Servicio IA" title="Servicio IA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg><span>Servicio IA</span></button><button type="button" data-pref="backup" aria-controls="prefs-backup" aria-label="Respaldo local" title="Respaldo local"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg><span>Respaldo local</span></button></div></aside>
+ <div class="preferences">
+ <section class="prefs" id="prefs-fonts"><h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-text"></use></svg>Fuentes y tamaños</h2><div class="pad">
+<form id="fontSettings">
+ <fieldset><legend>Interfaz de la aplicación</legend><div class="grid2"><label>Fuente de la aplicación<select id="uiFont"></select></label><label>Tamaño de interfaz (%)<input id="uiScale" max="150" min="85" required="" step="5" type="number"></label></div>
+ <label class="check"><input id="useDark" type="checkbox"> Usar tema oscuro en todos los módulos</label></fieldset>
+ <fieldset><legend>Objetos de las etiquetas</legend><div class="grid2"><label>Fuente de etiquetas<select id="labelFont"></select></label><label>Texto (mm)<input id="textSize" max="100" min="0.5" required="" step="0.1" type="number"></label><label>Contador (mm)<input id="counterSize" max="100" min="0.5" required="" step="0.1" type="number"></label><label>Logo de texto (mm)<input id="logoSize" max="100" min="0.5" required="" step="0.1" type="number"></label></div>
+ <label class="check"><input id="defaultBold" type="checkbox"> Negrita predeterminada</label></fieldset>
+ <p>1 mm ≈ 2,83 puntos. El tamaño de la interfaz no modifica las medidas de impresión.</p>
+ <div class="actions"><button class="primary" type="submit"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg>Guardar configuración</button><button id="applyFonts" type="button">Aplicar al diseño actual</button><button id="resetFonts" type="button">Restablecer</button></div>
+</form></div></section>
+ <section class="prefs" id="prefs-device" hidden><h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg>Impresora y papel</h2><div class="pad"><div id="settingsPrinter"></div><p>Los formatos guardan una copia del perfil. Para imprimir en red, por USB en modo RAW o por puerto serie, abre el puente local en Windows.</p><div class="actions"><button type="button" class="open-printer" aria-label="Editar perfiles…" title="Editar perfiles…"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg><span>Editar perfiles…</span></button><button type="button" data-open="print" aria-label="Ir a impresión" title="Ir a impresión"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Ir a impresión</span></button></div></div></section>
+ <section class="prefs" id="prefs-user" hidden><h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-account"></use></svg>Mi cuenta</h2><div class="pad"><p id="authStatus" role="status"></p><p>En modo local, los formatos se guardan en este navegador. Con Google también puedes acceder a tu biblioteca en Supabase.</p>
+<button class="primary" data-open="account" id="settingsSignIn" type="button">Continuar con Google</button><div class="actions" hidden="" id="cloudSessionActions">
+<button id="testCloud" type="button">Probar conexión</button>
+<button id="logout" type="button">Cerrar sesión</button>
+</div></div></section>
+ <section class="prefs" id="prefs-engine" hidden><h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg>Servicio IA</h2><div class="pad"><p>Para el modo generativo, usa el puente de Windows o un servicio HTTPS propio. El modo local funciona sin clave.</p>
+<label>URL del servicio IA remoto (opcional) <input id="aiUrl" placeholder="https://tu-servidor/api/design" type="url"></label><label>Token de acceso del servidor (solo sesión) <input autocomplete="off" id="aiToken" type="password"></label><p>El token solo se utiliza en esta sesión. La clave de la API se configura en el servidor.</p>
+<div class="actions"><button type="button" id="saveAI" class="primary" aria-label="Guardar servicio IA" title="Guardar servicio IA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg><span>Guardar servicio IA</span></button><button type="button" data-open="ai" aria-label="Abrir agente IA" title="Abrir agente IA"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-ai"></use></svg><span>Abrir agente IA</span></button></div></div></section>
+ <section class="prefs" id="prefs-backup" hidden><h2 class="caption"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg>Respaldo local</h2><div class="pad"><p>Exporta tu diseño, formatos, registros y fuentes para recuperarlos en este navegador u otro dispositivo.</p>
+<p id="backupSummary"></p>
+<div class="actions"><button type="button" id="backup" aria-label="Descargar respaldo JSON" title="Descargar respaldo JSON"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg><span>Descargar respaldo JSON</span></button><button type="button" id="restore" aria-label="Restaurar respaldo…" title="Restaurar respaldo…"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-open"></use></svg><span>Restaurar respaldo…</span></button><input accept=".json" hidden="" id="backupFile" type="file"></div></div></section>
+ </div>
+ <div class="viewer settings-view">
+  <div class="subbar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-zoom"></use></svg><strong id="prefsPreviewName">Muestra tipográfica</strong></div>
+  <div class="mat"><div class="font-preview" id="fontPreview"></div><div class="sheet-view" id="prefsLabel" hidden></div></div>
+  <div class="footbar" id="prefsNote">Texto, contador y logotipo</div>
+ </div>
+</div>
+</section>
+</main>
+
+<dialog aria-labelledby="printerTitle" id="printerDialog">
+<form id="printerForm">
+ <div class="dialog-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-printer"></use></svg><h2 id="printerTitle">Configuración de impresora</h2><button aria-label="Cerrar" type="button" title="Cerrar" class="close" id="closePrinter">×</button></div>
+ <div class="dialog-body"><fieldset><legend>Perfil de impresión</legend><div class="grid2"><label>Perfiles guardados<select id="printerProfiles"></select></label><label>Nombre del perfil<input id="printerName" maxlength="100" required=""></label><label>Marca / modelo<input id="printerModel" maxlength="120" placeholder="Ej. TSC, Brother, HP, Epson, Zebra…"></label><label>Salida<select id="printerProtocol"><option value="driver">Controlador del sistema (multimarca)</option><option value="zpl">ZPL</option><option value="tspl">TSPL / TSPL2</option><option value="epl">EPL</option><option value="cpcl">CPCL (203 dpi)</option></select></label></div></fieldset><fieldset><legend>Conexión</legend><div class="grid2"><label>Conexión<select id="printerConnection"><option value="system">Controlador del sistema</option><option value="tcp">Red TCP/IP</option><option value="usb">USB / cola Windows (RAW)</option><option value="com">Puerto serie COM</option></select></label><label>Dirección IPv4<input id="printerIP" placeholder="192.168.1.50"></label><label>Puerto TCP<input id="printerPort" max="65535" min="1" type="number" value="9100"></label><label>Cola de impresión Windows<input id="printerQueue" list="printerQueues" placeholder="Nombre exacto del controlador"><datalist id="printerQueues"></datalist></label><label>Puerto COM<input id="printerCOM" list="printerCOMs" placeholder="COM3"><datalist id="printerCOMs"></datalist></label><label>Velocidad serial (baud)<select id="printerBaud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label><label>Bits de datos<select id="printerBits"><option>8</option><option>7</option></select></label><label>Paridad<select id="printerParity"><option>None</option><option>Even</option><option>Odd</option></select></label><label>Bits de parada<select id="printerStop"><option value="One">1</option><option value="Two">2</option></select></label><label>Control de flujo<select id="printerFlow"><option value="None">Ninguno</option><option value="XOnXOff">XON/XOFF</option><option value="RequestToSend">RTS/CTS</option></select></label></div></fieldset><fieldset><legend>Etiqueta y soporte</legend><div class="grid2"><label>Orientación<select id="printerOrientation" title="Orientación de la hoja"><option value="portrait">Vertical</option><option value="landscape" selected>Horizontal</option><option value="square" disabled>Cuadrada</option></select></label><label>Ancho etiqueta (mm)<input id="printerWidth" max="500" min="5" required="" step="0.1" type="number"></label><label>Alto etiqueta (mm)<input id="printerHeight" max="500" min="5" required="" step="0.1" type="number"></label><label>Formato de papel<select id="printerPaper"><option value="Rollo">Rollo</option><option value="A4">A4</option><option value="Carta">Carta</option><option value="Custom">Personalizado</option></select></label><label>Tipo de soporte<select id="printerMedia"><option value="gap">Etiquetas con separación</option><option value="mark">Marca negra</option><option value="continuous">Continuo</option><option value="sheet">Hoja</option></select></label><label>Resolución<select id="printerDpi"><option>203</option><option>300</option><option>600</option></select></label><label>Separación / marca (mm)<input id="printerGap" max="50" min="0" step="0.1" type="number" value="3"></label></div></fieldset><fieldset><legend>Ajustes para salida RAW</legend><div class="grid2"><label>Velocidad RAW (pulgadas/s)<input id="printerSpeed" max="14" min="2" required="" step="1" type="number"></label><label>Oscuridad RAW (0–30)<input id="printerDark" max="30" min="0" required="" step="1" type="number"></label></div></fieldset>
+ <p>Para salida directa utiliza un lenguaje compatible con tu impresora y el puente local de Windows.</p>
+ <div class="actions"><button id="listDevices" type="button">Detectar colas y COM</button><button id="testPrinter" type="button">Probar conexión</button></div></div>
+ <div class="footbar"><button id="newPrinter" type="button">Nuevo perfil</button><button id="removePrinter" type="button">Eliminar perfil</button><button type="submit" class="primary"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg>Guardar y aplicar</button></div>
+</form>
+</dialog>
+<dialog id="sourceDialog" aria-labelledby="sourceDialogTitle">
+ <div class="dialog-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-db"></use></svg><h2 id="sourceDialogTitle">Base de datos</h2><button autofocus="" id="closeSourceDialog" type="button">Cerrar</button></div>
+ <div id="sourceDialogBody"></div>
+</dialog>
+<dialog id="question" aria-labelledby="askTitle">
+ <form id="askForm" method="dialog">
+ <div class="dialog-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-file"></use></svg><h2 id="askTitle">ASLabel360 PRO AI</h2><button aria-label="Cerrar" type="button" title="Cerrar" class="close" id="askClose">×</button></div>
+ <div class="pad"><p id="askText"></p><label id="askField"><span id="askLabel"></span><input id="askValue" maxlength="160" autocomplete="off"></label></div>
+ <div class="footbar"><button type="submit" class="primary" id="askAccept" value="yes">Aceptar</button><button type="button" id="askCancel">Cancelar</button></div>
+ </form>
+</dialog>
+<dialog id="newLabel" aria-labelledby="newTitle">
+ <form id="newForm">
+ <div class="dialog-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-new"></use></svg><h2 id="newTitle">Nueva etiqueta</h2><button aria-label="Cerrar" type="button" title="Cerrar" class="close" id="newClose">×</button></div>
+ <div class="dialog-body">
+ <label>Formato<select id="newPreset">
+ <option>60 × 40 mm</option><option>80 × 50 mm</option><option>100 × 60 mm</option><option>100 × 150 mm</option><option>50 × 25 mm</option><option>Personalizado</option>
+ </select></label>
+ <label>Orientación<select id="newOrientation" title="Orientación de la hoja"><option value="portrait">Vertical</option><option value="landscape" selected>Horizontal</option><option value="square" disabled>Cuadrada</option></select></label><div class="grid2"><label>Ancho (mm)<input type="number" min="5" max="500" step="0.1" required id="newWidth" value="60"></label><label>Alto (mm)<input type="number" min="5" max="500" step="0.1" required id="newHeight" value="40"></label></div>
+ <p>Se reemplazará el diseño en el editor. Los formatos guardados se conservan.</p>
+ </div>
+ <div class="footbar"><button class="primary" type="submit"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-new"></use></svg>Crear etiqueta</button><button type="button" id="newCancel">Cancelar</button></div>
+ </form>
+</dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+<div class="dialog-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-help"></use></svg><h2 id="helpTitle">Ayuda de ASLabel360 PRO AI</h2><button aria-label="Cerrar" type="button" title="Cerrar" class="close" id="helpClose">×</button></div>
+<div class="dialog-body">
+ <h3>Diseñar una etiqueta</h3>
+ <p>Selecciona una herramienta a la izquierda y pulsa en la hoja. Arrastra el objeto para moverlo o usa el tirador de la esquina para cambiar su tamaño. Un doble clic o el botón Propiedades abre sus ajustes.</p>
+ <h3>Usar datos variables</h3>
+ <p>En Base de datos carga un archivo y elige un registro. En el diseñador selecciona el objeto y elige una columna en Propiedades. Las flechas inferiores permiten recorrer los registros.</p>
+ <h3>Guardar o imprimir</h3>
+ <p>Archivo → Guardar conserva el diseño en la biblioteca elegida. La descarga .asl360 permite editarlo en otro equipo. En Imprimir revisa la vista previa y usa Imprimir / PDF.</p>
+ <h3>Accesos rápidos del diseñador</h3>
+ <p>Ctrl+S guarda. Ctrl+Z deshace y Ctrl+Y rehace. Usa Ctrl+X, Ctrl+C y Ctrl+V con objetos. Esc vuelve a la herramienta Seleccionar.</p>
+ <p>En móvil, desliza las barras para ver más opciones.</p>
+</div><div class="footbar">Servicios Alejandro Silva EIRL · 1.1.5</div>
+</dialog>
+
+<footer class="classic-status">
+ <span id="statusPage">Acceso</span><span id="measure"></span><span id="designStatus"></span>
+ <span id="studioDataInfo"></span>
+ <div class="classic-record">
+ <button type="button" id="prevRow" aria-label="Registro anterior" title="Registro anterior">‹</button>
+ <select aria-label="Registro activo" id="rowPicker"></select>
+ <button type="button" id="nextRow" aria-label="Registro siguiente" title="Registro siguiente">›</button>
+ </div>
+ <button class="open-printer" id="statusPrinter"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ic-print"></use></svg><span>Impresora</span></button>
+</footer>
+<div hidden id="toast" role="status"></div>
+<div id="printRoot"></div>
+<script src="vendor/qr.js?v=115"></script>
+<script src="vendor/patterns.js?v=115"></script>
+<script src="core.js?v=115"></script>
+<script src="xlsx.js?v=115"></script>
+<script src="data-sources.js?v=115"></script>
+<script src="scanner.js?v=115"></script>
+<script src="license-config.js?v=115"></script>
+<script src="cloud.js?v=115"></script>
+<script src="format.js?v=115"></script>
+<script src="raw-print.js?v=115"></script>
+<script src="designer-menu.js?v=115"></script>
+<script src="agent.js?v=115"></script>
+<script src="classic.js?v=115"></script>
+
+<script src="license.js?v=115"></script>
+<script src="app.js?v=115"></script>
+</body></html>

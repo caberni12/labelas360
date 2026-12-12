@@ -1,0 +1,23 @@
+ASLabel360 PRO AI 1.1.5 — Google, Supabase y licencias
+Servicios Alejandro Silva EIRL
+
+1. SQL: abre SQL Editor del proyecto ksxpzcfeyuibjiyhwpzw, pega y ejecuta completo ASLabel360_1.1.5_SQL_COMPLETO.sql. Incluye tablas existentes de diseño y nuevas de licencias, roles y autorizaciones; no elimina registros. Haz respaldo de tu base si ya tiene datos. No ejecutar SQL antiguos después.
+2. EDGE FUNCTION: en Edge Functions abre labelas360, sustituye index.ts por supabase/functions/labelas360/index.ts y despliega. Desactiva la verificación JWT del gateway para esta función (verify_jwt=false): las rutas de inicio Google, intercambio PKCE y salud son públicas, las operaciones privadas validan JWT con Supabase Auth y los permisos en SQL. No desactivar seguridad RLS. Alternativa con CLI: supabase login; supabase functions deploy labelas360 --project-ref ksxpzcfeyuibjiyhwpzw --no-verify-jwt. Las claves privadas Supabase se leen del entorno de la Edge Function; no agregar service_role al cliente. Los secretos OAuth los usa Supabase Auth, no este TS.
+3. En Authentication > Providers > Google deja el proveedor habilitado. Deshabilita Email/password si no se usa. En Google Cloud deja la callback de Supabase indicada por el proveedor como URI autorizada. Si el secreto OAuth fue compartido, reemplázalo en Google Cloud y en el proveedor de Supabase.
+4. Authentication > URL Configuration: Site URL https://caberni12.github.io/labelas360/ . Añade como Redirect URLs:
+https://caberni12.github.io/labelas360/
+https://caberni12.github.io/labelas360/index.html
+https://caberni12.github.io/labelas360/admin/
+https://caberni12.github.io/labelas360/admin/index.html
+http://127.0.0.1:17360/
+http://127.0.0.1:17360/index.html
+http://127.0.0.1:17360/admin/
+http://127.0.0.1:17360/admin/index.html
+5. Publicación web: usa el ZIP WEB_PUBLICAR por separado (solo archivos públicos). Extrae en la raíz del repositorio labelas360. Debe quedar index.html junto a admin/ y vendor/. GitHub Pages conserva su dirección oficial. No subas SQL, TS ni credenciales privadas a la web.
+6. Windows: extrae el proyecto completo, cierra la versión anterior y ejecuta INICIAR_ASLABEL360.bat (Python 3.9+). El BAT verifica versión y carpeta; si puerto 17360 ocupado por otra versión, cierra la ventana anterior con Ctrl+C. No desinstales ni borres datos locales.
+7. Entra con Google como aslabelpro@gmail.com. No se pide código al propietario ni a administradores delegados. En la barra superior, Administrador abre admin/index.html. En el módulo puedes crear planes, emitir códigos, renovar, revocar y bloquear usuarios o empresas. En Roles y permisos puedes crear roles, seleccionar permisos de usuarios/empresas, licencias/planes, auditoría, y acceso sin licencia. Asignación por email antes o después del registro. El propietario no puede ser bloqueado ni degradado por otros administradores. Usuario y Empresa requieren licencia por defecto.
+8. Cliente: inicia sesión Google, registra persona o empresa, solicita código al administrador, activa el código. La vigencia empieza con la primera activación. Las licencias compartidas requieren correos registrados de la misma empresa. Los dispositivos se cuentan por navegador/perfil, no por hardware físico. Guarda el código cuando se genera: solo se muestra una vez.
+9. La URL de la Edge Function está preconfigurada, sin campo visible. Un cliente web puede inspeccionar las peticiones; no es un secreto. No hay credenciales privadas en el ZIP. La función controla el acceso en servidor, el diseñador local tiene una barrera de interfaz y requiere conexión para validar periódicamente; no es DRM inviolable. Los archivos locales están fuera del alcance del panel de administración.
+10. Editor: conserva interfaz clásica, orientación vertical/horizontal de hoja y etiqueta, impresión, escáner, IA y formatos. Usa archivos .asl360 o respaldo local para mover datos. Para impresión USB/TCP/COM abre el puente local, prueba una etiqueta antes de un lote.
+
+Prueba posterior al despliegue: verificar que el propietario entra sin licencia; asignar rol de administrador a otra cuenta; crear un rol personalizado; registrar cuenta normal, emitir y activar código; bloquear y verificar rechazo en servidor. No se ejecutó el SQL ni se publicó la función en tu cuenta desde este entorno.
