@@ -159,7 +159,12 @@ const LabelCloud = (() => {
     if (!['https:', 'http:'].includes(location.protocol) || !crypto.subtle) {
       throw new CloudError('Abre la app en HTTPS o localhost para usar Google o los enlaces de correo.');
     }
-    return location.origin + location.pathname;
+    // Los alias antiguos deben volver al HTML plano, no a una carpeta eliminada.
+    const path=location.pathname;
+    const admin=/\/admin(?:\.html|\/index\.html|\/)?$/i.test(path);
+    const base=location.origin==='https://caberni12.github.io'?'/labelas360/':(location.origin==='http://127.0.0.1:17360'?'/':null);
+    if(!base)throw new CloudError('Abre la web oficial o inicia el BAT de ASLabel360.');
+    return location.origin+base+(admin?'admin.html':'');
   }
 
   async function pkce(flow, remember) {
@@ -168,7 +173,7 @@ const LabelCloud = (() => {
     const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
     try {
-      sessionStorage.setItem(storagePrefix + 'pkce', JSON.stringify({flow, remember, verifier}));
+      sessionStorage.setItem(storagePrefix + 'pkce', JSON.stringify({flow, remember, verifier, redirect}));
     } catch {
       throw new CloudError('Permite el almacenamiento de esta pestaña para completar el acceso.');
     }
@@ -178,13 +183,16 @@ const LabelCloud = (() => {
   async function google(remember = true) {
     await ensureConfig();
     const state = await fetchJSON(endpoint+'?resource=auth_status');
-    if (state?.google !== true || state?.mode !== 'direct') throw new CloudError('Actualiza la función labelas360 a la versión 1.1.8 antes de ingresar.', 503);
+    if (state?.google !== true || state?.mode !== 'direct' || state?.version !== '1.1.9') throw new CloudError('Actualiza la función labelas360 a la versión 1.1.9 antes de ingresar.', 503);
     const {redirect, challenge} = await pkce('google', remember);
     const target = new URL(endpoint);
     target.search = new URLSearchParams({
-      resource:'auth_start', redirect_to: redirect, code_challenge: challenge
+      resource:'auth_start', redirect_to: redirect, code_challenge: challenge, format:'json'
     });
-    location.assign(target.href);
+    const result=await fetchJSON(target.href);
+    const destination=new URL(result?.url||'https://invalid.invalid');
+    if(destination.origin!=='https://accounts.google.com'||destination.pathname!=='/o/oauth2/v2/auth')throw new CloudError('El servidor no entregó un acceso Google válido.');
+    location.assign(destination.href);
   }
 
   async function register(name, email, password, remember = true) {
@@ -250,7 +258,7 @@ const LabelCloud = (() => {
     if (!flow?.verifier || flow.flow !== 'google' || !state) { clearCallback(address); throw new CloudError('Completa el acceso en la misma pestaña donde lo iniciaste.'); }
     const attempt = ++revision;
     let next;
-    try { next = await exchange('google_direct', {auth_code: code, code_verifier: flow.verifier, state, redirect_to: returnURL()}); }
+    try { next = await exchange('google_direct', {auth_code: code, code_verifier: flow.verifier, state, redirect_to: flow.redirect || returnURL()}); }
     catch (error) { if (error.status && error.status < 500) { clearCallback(address); sessionStorage.removeItem(storagePrefix + 'pkce'); } throw new CloudError('Retorno de Google: ' + error.message, error.status); }
     if (attempt !== revision) return null;
     // Guarda la sesión emitida antes de consultar el perfil. No concede acceso al editor.
@@ -372,7 +380,7 @@ const LabelCloud = (() => {
   function device(){let d=localStorage.getItem('asl-license-v1-device');if(!/^[a-f0-9]{48}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('asl-license-v1-device',d);}return d;}
   async function license(action,p={}){const r=await request('license',{method:'POST',body:{...p,action,device:device()}});return r.data;}
   return {
-    device, license, origin, endpoint, get key() { return apiKey; }, get user() { return profile; },
+    device, license, origin, endpoint, get key() { return apiKey; }, get user() { return profile; }, get hasSession() { return !!session; },
     password, google, register, resend, recover, changePassword, clearRecovery, finishReturn, restore, logout, token, request, list, createWithRetry,
     subscribe: (callback) => listeners.add(callback)
   };

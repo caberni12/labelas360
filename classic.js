@@ -1,4 +1,4 @@
-/* ASLabel360 PRO AI 1.1.8 — shared window and label controls.
+/* ASLabel360 PRO AI 1.1.9 — shared window and label controls.
    This script declares the view functions. app.js starts them after loading the document. */
 'use strict';
 const Classic=(()=>{
@@ -200,7 +200,7 @@ const Classic=(()=>{
   }
   function onPage(){
     $('statusPage').textContent=titles[activeTab];
-    document.title='ASLabel360 PRO AI · '+titles[activeTab]+' · 1.1.8';
+    document.title='ASLabel360 PRO AI · '+titles[activeTab]+' · 1.1.9';
     if(activeTab!=='studio'&&tool!=='select')setTool('select');
     if(activeTab==='account')previewLogin();
     if(activeTab==='studio'&&!$('classicDrawer').hidden&&$('classicDrawer').dataset.panel==='properties')$('classicDrawer').scrollTop=0;

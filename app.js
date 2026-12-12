@@ -1469,9 +1469,10 @@ Classic.start();
 LabelCloud.subscribe(handleCloudAccount);
 // La sesión local anterior ya no concede acceso.
 LicenseGate.init();
-(async()=>{try{if(location.hash.includes('asl_code='))$('licMessage').textContent='Completando acceso con Google…';const returned=await LabelCloud.finishReturn();if(returned!=='signed-in')await LabelCloud.restore();await LicenseGate.refresh();}catch(error){$('licMessage').textContent=error.message+' Pulsa Reintentar o inicia sesión nuevamente.';}})();
+(async()=>{try{if(location.hash.includes('asl_code='))$('licMessage').textContent='Completando acceso con Google…';const returned=await LabelCloud.finishReturn();if(returned!=='signed-in')await LabelCloud.restore();await LicenseGate.refresh();}catch(error){$('licMessage').textContent=error.message+' Pulsa Comprobar licencia o cierra la sesión si deseas cambiar de cuenta.';}finally{LicenseGate.ready();}})();
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 if('serviceWorker'in navigator&&location.protocol!=='file:'&&!window.Capacitor?.isNativePlatform?.()){
   if(location.hostname==='127.0.0.1'&&location.port==='17360'){
     navigator.serviceWorker.getRegistrations().then(items=>Promise.all(items.filter(r=>r.scope===location.origin+'/').map(r=>r.unregister()))).catch(console.warn);
-  }else navigator.serviceWorker.register('./sw.js?v=118',{updateViaCache:'none'}).catch(console.warn);
+  }else navigator.serviceWorker.register('./sw.js?v=119',{updateViaCache:'none'}).catch(console.warn);
 }

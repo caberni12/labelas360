@@ -1,8 +1,8 @@
 const scope = self.registration.scope;
 const prefix = 'as-label360-' + encodeURIComponent(new URL(scope).pathname) + ':';
-const cacheName = prefix + '1.1.8-licencias';
+const cacheName = prefix + '1.1.9-licencias';
 const assets = ['license-config.js','license.js','style.css','classic.js','theme.js','scanner.js','core.js','format.js','designer-menu.js','raw-print.js','app.js','agent.js','cloud.js','xlsx.js','data-sources.js','qr.js','patterns.js','zxing.js','sql-asm.js','manifest.webmanifest'];
-const files = ['./','index.html','admin.html',...assets.map(name=>name+'?v=118'),'icon.svg','icon-192.png','icon-512.png'];
+const files = ['./','index.html','admin.html',...assets.map(name=>name+'?v=119'),'icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache=await caches.open(cacheName);

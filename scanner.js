@@ -8,7 +8,7 @@ const cameraScanner = (() => {
     if (!decoderPromise) {
       decoderPromise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = './zxing.js?v=118';
+        script.src = './zxing.js?v=119';
         script.onload = () => {
           if (window.ZXing?.MultiFormatReader) resolve(window.ZXing);
           else reject(new Error('No se pudo iniciar el lector de códigos.'));
