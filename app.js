@@ -273,12 +273,14 @@ function tab(id) {
     refreshPrintLookup();
   }
   if (id === 'data') listSourcesWhenSignedIn();
+  if (id === 'scan') scanModule.open();
   const heading = $(id).querySelector('h1');
   heading.tabIndex = -1;
   heading.focus({preventScroll: true});
   $('nav').querySelector('[aria-current="page"]')?.scrollIntoView({block: 'nearest', inline: 'nearest'});
   $(id).scrollTop=0;
   Classic.onPage();
+  if(id==='scan' && $('scanMode').value!=='camera') $('scanInput').focus({preventScroll:true});
   if(id==='home'){openPendingLabel();} if(id==='studio')openPendingLabel();
 }
 for (const button of document.querySelectorAll('[data-open]')) {
@@ -943,6 +945,103 @@ $('printMode').onchange = () => {
   updatePrintMode();
 };
 
+// Standalone scanner: camera, keyboard-wedge USB/Bluetooth and manual entry.
+const scanModule = (() => {
+  let last = null, history = [], devicesRequest = 0;
+  const prefs = get('scanPrefs', {}) || {};
+  const mode = $('scanMode'), device = $('scanDevice'), continuous = $('scanContinuous');
+  const input = $('scanInput'), format = $('scanFormat');
+  const messages = {
+    camera: 'Activa la cámara y centra el código en la imagen. Puedes escribir un código también.',
+    usb: 'Conecta un lector USB configurado como teclado HID con sufijo Enter. Selecciona el campo y escanea.',
+    bluetooth: 'Empareja el lector Bluetooth en los ajustes del dispositivo, en modo teclado HID con sufijo Enter. Selecciona el campo y escanea.',
+    manual: 'Escribe o pega el código y presiona Enter o Leer código.'
+  };
+  mode.value = Object.hasOwn(messages, prefs.mode) ? prefs.mode : 'camera';
+  continuous.checked = prefs.continuous !== false;
+  function savePrefs() { store('scanPrefs', {mode:mode.value, device:prefs.device || '', continuous:continuous.checked}); }
+  function status(text) { $('scanStatus').textContent = text; }
+  async function listCameras() {
+    if (!navigator.mediaDevices?.enumerateDevices) return;
+    const token = ++devicesRequest;
+    try {
+      const cameras = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && d.deviceId);
+      if (token !== devicesRequest) return;
+      device.replaceChildren(new Option('Automática (preferir trasera)', ''));
+      cameras.forEach((d,i) => device.add(new Option(d.label || 'Cámara '+(i+1), d.deviceId)));
+      device.value = cameras.some(d=>d.deviceId===prefs.device) ? prefs.device : '';
+    } catch { /* Camera permissions may hide device names. */ }
+  }
+  function updateMode() {
+    cameraScanner.stop();
+    $('scanCameraControls').hidden = mode.value !== 'camera';
+    $('scanInstructions').textContent = messages[mode.value];
+    if (mode.value === 'camera') listCameras();
+    if (activeTab === 'scan' && mode.value !== 'camera') input.focus();
+    status('Listo para escanear.');
+  }
+  function drawHistory() {
+    const host = $('scanHistory'); host.replaceChildren();
+    history.forEach(entry => {
+      const button = document.createElement('button'), text = document.createElement('span'), meta = document.createElement('small');
+      button.type='button'; text.textContent=entry.code; meta.textContent=entry.format || entry.method;
+      button.append(text,meta); button.onclick=()=>show(entry); host.append(button);
+    });
+  }
+  function show(entry) {
+    last=entry; $('scanResult').value=entry?.code || ''; format.value='auto';
+    for (const id of ['scanInsert','scanPrint','scanCopy']) $(id).disabled=!entry;
+    if (!entry) { $('scanMatch').textContent='Sin lectura.'; return; }
+    const n=data.filter(record=>recordHasCode(record,normalizeTerm(entry.code))).length;
+    $('scanMatch').textContent=(entry.format ? entry.format+' · ' : '')+(n ? `${n} registro(s) asociado(s).` : data.length?'Sin registros asociados.':'No hay datos cargados. Puedes insertar el código igualmente.');
+    status('Código leído correctamente.');
+  }
+  function accept(code, detected='', method=mode.value) {
+    if (activeTab!=='scan' || !LicenseGate.allowed()) { cameraScanner.stop(); return; }
+    code=String(code).replace(/[\r\n]+$/,'');
+    if (!code.trim()) {status('Introduce un código válido.');return;}
+    if (code.length>10000) {status('Código demasiado largo (máximo 10.000 caracteres).');return;}
+    const entry={code,format:detected,method}; history.unshift(entry); history=history.slice(0,50);
+    show(entry);drawHistory();
+    input.value='';
+    if (method!=='camera'&&continuous.checked) input.focus();
+    else if (method!=='camera') $('scanInsert').focus();
+  }
+  function insert() {
+    if(!last || !LicenseGate.allowed())return;
+    const code=last.code, map={QR_CODE:'qr',CODE_128:'CODE128',CODE_39:'CODE39',CODE_93:'CODE93',EAN_13:'EAN13',EAN_8:'EAN8',UPC_A:'UPCA',ITF:'ITF'};
+    let choice=format.value;
+    if(choice==='auto') {
+      choice=map[last.format];
+      if (!choice) choice=last.format?'text':/^https?:\/\//i.test(code)?'qr':/^[ -~]+$/.test(code)&&code.length<=100?'CODE128':'text';
+    }
+    let type=choice==='qr'?'qr':choice==='text'?'text':'barcode';
+    if(type==='barcode') C.barcode(choice,code);
+    if(type==='qr') C.qrSVG(code);
+    if(code.length>2000)throw new Error('El editor admite hasta 2.000 caracteres por objeto.');
+    tab('studio');
+    const extra={value:code,bind:''};
+    if(type==='barcode')extra.format=choice;
+    if(type==='qr')extra.w=extra.h=Math.max(.5,Math.min(22,design.w-4,design.h-4));
+    add(type,extra);toast('Código incorporado al diseño.');
+  }
+  mode.onchange=()=>{savePrefs();updateMode();};
+  device.onchange=()=>{cameraScanner.stop();prefs.device=device.value;savePrefs();status('Cámara seleccionada. Presiona Activar cámara.');};
+  continuous.onchange=savePrefs;
+  $('scanForm').onsubmit=e=>{e.preventDefault();accept(input.value,'',mode.value==='camera'?'manual':mode.value);};
+  $('scanStart').onclick=run(async()=>{
+    if (!LicenseGate.allowed())return;
+    await cameraScanner.toggle($('scanStart'),$('scanVideo'),(code,detected)=>accept(code,detected,'camera'),error=>{status(error.message);fail(error);}, {deviceId:device.value,continuous:()=>continuous.checked,onReady:()=>{listCameras();status('Cámara activa. Centra el código.');}});
+    if($('scanVideo').hidden && $('scanStatus').textContent !== 'Código leído correctamente.') status('Cámara detenida.');
+  });
+  $('scanInsert').onclick=run(insert);
+  $('scanPrint').onclick=()=>{if(!last||!LicenseGate.allowed())return;tab('print');applyPrintCode(last.code,true);toast(lookup.matches.length?'Selecciona los registros y revisa la impresión.':'Sin coincidencias. Puedes insertar el código desde Escáner.');};
+  $('scanCopy').onclick=run(async()=>{if(!last)return;if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(last.code);toast('Código copiado.');}else{$('scanResult').focus();$('scanResult').select();toast('Usa Ctrl+C para copiar el código.');}});
+  $('scanClear').onclick=()=>{history=[];drawHistory();show(null);status('Historial limpiado.');};
+  navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(activeTab==='scan')listCameras();});
+  return {open(){updateMode();if(last)show(last);},reset(){cameraScanner.stop();history=[];last=null;drawHistory();show(null);input.value='';}};
+})();
+
 const pf = [
   ['pw', 'Ancho papel (mm)', 210], ['ph', 'Alto papel (mm)', 297],
   ['left', 'Margen izquierdo (mm)', 5], ['right', 'Margen derecho (mm)', 5],
@@ -1474,5 +1573,5 @@ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 if('serviceWorker'in navigator&&location.protocol!=='file:'&&!window.Capacitor?.isNativePlatform?.()){
   if(location.hostname==='127.0.0.1'&&location.port==='17360'){
     navigator.serviceWorker.getRegistrations().then(items=>Promise.all(items.filter(r=>r.scope===location.origin+'/').map(r=>r.unregister()))).catch(console.warn);
-  }else navigator.serviceWorker.register('./sw.js?v=119',{updateViaCache:'none'}).catch(console.warn);
+  }else navigator.serviceWorker.register('./sw.js?v=11010',{updateViaCache:'none'}).catch(console.warn);
 }

@@ -8,7 +8,7 @@ const cameraScanner = (() => {
     if (!decoderPromise) {
       decoderPromise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = './zxing.js?v=119';
+        script.src = './zxing.js?v=11010';
         script.onload = () => {
           if (window.ZXing?.MultiFormatReader) resolve(window.ZXing);
           else reject(new Error('No se pudo iniciar el lector de códigos.'));
@@ -71,11 +71,18 @@ const cameraScanner = (() => {
           context.drawImage(video, 0, 0, width, height);
           const pixels = new decoder.HTMLCanvasElementLuminanceSource(canvas);
           const bitmap = new decoder.BinaryBitmap(new decoder.HybridBinarizer(pixels));
-          const text = reader.decodeWithState(bitmap).getText();
+          const result = reader.decodeWithState(bitmap);
+          const text = result.getText();
+          const format = BarcodeFormat[result.getBarcodeFormat()];
           if (text) {
-            stop();
-            onCode(text);
-            return;
+            const now = Date.now();
+            if (!scan.options.continuous?.()) {
+              stop(); onCode(text, format); return;
+            }
+            if (text !== scan.lastCode || now - scan.lastSeen > 1800) {
+              onCode(text, format);
+            }
+            scan.lastCode = text; scan.lastSeen = now;
           }
         } catch (error) {
           if (!(error instanceof decoder.NotFoundException ||
@@ -93,7 +100,7 @@ const cameraScanner = (() => {
     readFrame();
   }
 
-  async function toggle(button, video, onCode, onError) {
+  async function toggle(button, video, onCode, onError, options = {}) {
     if (active?.button === button) {
       stop();
       return;
@@ -102,14 +109,14 @@ const cameraScanner = (() => {
       throw new Error('La cámara requiere HTTPS o localhost. También puedes usar un lector en modo teclado.');
     }
     stop();
-    const scan = {button, video, label: button.textContent};
+    const scan = {button, video, label: button.textContent, options};
     active = scan;
     button.textContent = 'Cancelar cámara';
     try {
       const decoder = await loadDecoder();
       if (active !== scan) return;
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}},
+        video: {...(options.deviceId ? {deviceId: {exact: options.deviceId}} : {facingMode: {ideal: 'environment'}}), width: {ideal: 1280}},
         audio: false
       });
       if (active !== scan) {
@@ -126,6 +133,7 @@ const cameraScanner = (() => {
       video.hidden = false;
       button.textContent = 'Detener cámara';
       button.setAttribute('aria-expanded', 'true');
+      options.onReady?.();
       await video.play();
       if (active === scan) scanFrames(scan, decoder, onCode, onError);
     } catch (error) {
@@ -140,7 +148,7 @@ const cameraScanner = (() => {
 
   window.addEventListener('pagehide', stop);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && active?.stream) stop();
+    if (document.hidden) stop();
   });
   return {toggle, stop};
 })();

@@ -1,8 +1,8 @@
-/* ASLabel360 PRO AI 1.1.9 — shared window and label controls.
+/* ASLabel360 PRO AI 1.1.10 — shared window and label controls.
    This script declares the view functions. app.js starts them after loading the document. */
 'use strict';
 const Classic=(()=>{
-  const titles={account:'Acceso',home:'Inicio',studio:'Diseñador',data:'Base de datos',print:'Impresión',ai:'Agente IA',settings:'Configuración'};
+  const titles={account:'Acceso',home:'Inicio',studio:'Diseñador',data:'Base de datos',scan:'Escáner',print:'Impresión',ai:'Agente IA',settings:'Configuración'};
   const names={select:'Seleccionar',text:'Bloque de texto',barcode:'Código de barras',qr:'Código QR',rect:'Rectángulo',line:'Línea',ellipse:'Elipse',counter:'Contador',logo:'Logotipo',image:'Imagen'};
   const sections={properties:'Propiedades',library:'Biblioteca de formatos',layers:'Capas'};
   const examples={delivery:'Despacho',coffee:'Producto',shelf:'Ubicación'};
@@ -200,7 +200,7 @@ const Classic=(()=>{
   }
   function onPage(){
     $('statusPage').textContent=titles[activeTab];
-    document.title='ASLabel360 PRO AI · '+titles[activeTab]+' · 1.1.9';
+    document.title='ASLabel360 PRO AI · '+titles[activeTab]+' · 1.1.10';
     if(activeTab!=='studio'&&tool!=='select')setTool('select');
     if(activeTab==='account')previewLogin();
     if(activeTab==='studio'&&!$('classicDrawer').hidden&&$('classicDrawer').dataset.panel==='properties')$('classicDrawer').scrollTop=0;

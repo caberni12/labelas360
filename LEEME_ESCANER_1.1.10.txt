@@ -1,0 +1,37 @@
+ASLabel360 PRO AI 1.1.10 - WEB PLANA GITHUB
+
+INSTALACIÓN: extraer todos los archivos directamente en la raíz de publicación
+actual de GitHub Pages, incluyendo .nojekyll. No crear otra subcarpeta. Sustituir
+los archivos anteriores y conservar la configuración del proyecto de servidor.
+Recargar la página después de publicar (Ctrl+F5 en Windows). El service worker
+utiliza una caché nueva para esta versión.
+
+USO: tras validar la cuenta y licencia, seleccionar Escáner en la barra de
+módulos, o Herramientas > Escáner o Ventana > Escáner.
+- Cámara: seleccionar cámara automática o una cámara disponible, activar y
+  conceder el permiso del navegador. Requiere HTTPS o localhost. Lee QR,
+  Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, UPC-E, ITF y Data Matrix.
+- USB/Bluetooth: conectar/emparejar con el sistema, configurar el lector en
+  modo teclado HID y sufijo Enter. Elegir el modo correspondiente y escanear
+  con el campo de código enfocado. No requiere WebUSB ni Web Bluetooth.
+  El navegador no identifica individualmente los lectores HID ni permite
+  distinguir sus teclas de un teclado normal. No admite lectores serie/SPP
+  sin un puente externo.
+- Manual: escribir o pegar un código y pulsar Enter o Leer código.
+- Escaneo continuo: mantener la cámara activa o devolver el foco al campo
+  de lectura. Las lecturas recientes (hasta 50) se guardan solo en memoria.
+- Insertar en diseñador: crea un objeto editable. Seleccionar el formato
+  explícitamente si el lector HID no informa la simbología. UPC-E y Data
+  Matrix se pueden leer pero se insertan como texto en automático porque
+  el motor de diseño existente no genera dichas simbologías.
+- Buscar e imprimir: utiliza los registros ya cargados y filtra por código;
+  revisar el registro y la vista previa antes de confirmar la impresión.
+- Se guarda localmente el método, la preferencia de cámara y modo continuo.
+
+COMPATIBILIDAD: se mantiene el backend OAuth/licencias 1.1.9 y configuración
+existente, sin cambios SQL ni Edge Function. Este ZIP corresponde únicamente
+al paquete web/PWA entregado como base, no incluye compiladores o APK/EXE.
+
+VERIFICACIÓN: sintaxis JavaScript, integridad de ZIP, rutas y estructura plana.
+El navegador del entorno de prueba bloquea navegación local por política;
+no se ha validado la interfaz en un navegador real ni con hardware físico.
