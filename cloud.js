@@ -63,7 +63,7 @@ const LabelCloud = (() => {
   let configPromise = null;
 
   function publish() {
-    for (const listener of listeners) listener(profile);
+    for (const listener of listeners) { try { listener(profile); } catch (error) { console.error("Error de actualización de interfaz:", error); } }
   }
 
   function applySession(next, approved = null, remember = rememberSession) {
@@ -178,7 +178,7 @@ const LabelCloud = (() => {
   async function google(remember = true) {
     await ensureConfig();
     const state = await fetchJSON(endpoint+'?resource=auth_status');
-    if (state?.google !== true || state?.mode !== 'direct') throw new CloudError('Actualiza la función labelas360 a la versión 1.1.7 antes de ingresar.', 503);
+    if (state?.google !== true || state?.mode !== 'direct') throw new CloudError('Actualiza la función labelas360 a la versión 1.1.8 antes de ingresar.', 503);
     const {redirect, challenge} = await pkce('google', remember);
     const target = new URL(endpoint);
     target.search = new URLSearchParams({
@@ -245,16 +245,22 @@ const LabelCloud = (() => {
     if (!code) return null;
     const state = fragment.get('asl_state');
     const raw = sessionStorage.getItem(storagePrefix + 'pkce');
-    clearCallback(address);
-    sessionStorage.removeItem(storagePrefix + 'pkce');
     let flow;
     try { flow = JSON.parse(raw); } catch {}
-    if (!flow?.verifier || flow.flow !== 'google' || !state) throw new CloudError('Completa el acceso en la misma pestaña donde lo iniciaste.');
+    if (!flow?.verifier || flow.flow !== 'google' || !state) { clearCallback(address); throw new CloudError('Completa el acceso en la misma pestaña donde lo iniciaste.'); }
     const attempt = ++revision;
-    const next = await exchange('google_direct', {auth_code: code, code_verifier: flow.verifier, state, redirect_to: returnURL()});
+    let next;
+    try { next = await exchange('google_direct', {auth_code: code, code_verifier: flow.verifier, state, redirect_to: returnURL()}); }
+    catch (error) { if (error.status && error.status < 500) { clearCallback(address); sessionStorage.removeItem(storagePrefix + 'pkce'); } throw new CloudError('Retorno de Google: ' + error.message, error.status); }
     if (attempt !== revision) return null;
-    await activate(next, attempt, flow.remember !== false);
-    return profile ? 'signed-in' : null;
+    // Guarda la sesión emitida antes de consultar el perfil. No concede acceso al editor.
+    applySession(next, null, flow.remember !== false);
+    clearCallback(address);
+    sessionStorage.removeItem(storagePrefix + 'pkce');
+    try { await activate(next, attempt, flow.remember !== false); }
+    catch (error) { throw new CloudError('Validación de identidad: ' + error.message, error.status); }
+    if (!profile) throw new CloudError('No se pudo confirmar la identidad. Pulsa Reintentar.');
+    return 'signed-in';
   }
 
   async function token(force = false) {

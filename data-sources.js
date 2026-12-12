@@ -3,7 +3,7 @@
 const LabelSources = (() => {
   const maxRows = 50000;
   const maxBytes = 30 * 1024 * 1024;
-  const sqliteAsset = new URL('vendor/sql-asm.js?v=113', document.currentScript.src);
+  const sqliteAsset = new URL('sql-asm.js?v=118', document.currentScript.src);
   let sqliteReady;
 
   function recordsFromJSON(text) {

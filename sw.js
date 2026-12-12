@@ -1,8 +1,8 @@
 const scope = self.registration.scope;
 const prefix = 'as-label360-' + encodeURIComponent(new URL(scope).pathname) + ':';
-const cacheName = prefix + '1.1.7-licencias';
-const assets = ['license-config.js','license.js','style.css','classic.js','theme.js','scanner.js','core.js','format.js','designer-menu.js','raw-print.js','app.js','agent.js','cloud.js','xlsx.js','data-sources.js','vendor/qr.js','vendor/patterns.js','vendor/zxing.js','vendor/sql-asm.js','manifest.webmanifest'];
-const files = ['./','index.html',...assets.map(name=>name+'?v=117'),'icon.svg','icon-192.png','icon-512.png'];
+const cacheName = prefix + '1.1.8-licencias';
+const assets = ['license-config.js','license.js','style.css','classic.js','theme.js','scanner.js','core.js','format.js','designer-menu.js','raw-print.js','app.js','agent.js','cloud.js','xlsx.js','data-sources.js','qr.js','patterns.js','zxing.js','sql-asm.js','manifest.webmanifest'];
+const files = ['./','index.html','admin.html',...assets.map(name=>name+'?v=118'),'icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache=await caches.open(cacheName);
@@ -24,7 +24,7 @@ self.addEventListener('fetch', event => {
   if(request.mode==='navigate'){
     event.respondWith((async()=>{
       try{return await fetch(request,{cache:'no-store'});}catch(error){
-        if(url.pathname.endsWith('/admin/')||url.pathname.endsWith('/admin/index.html'))throw error;return await (await caches.open(cacheName)).match(new URL('index.html',scope)) || Promise.reject(error);
+        if(url.pathname.endsWith('/admin/')||url.pathname.endsWith('/admin/index.html')||url.pathname.endsWith('/admin.html'))throw error;return await (await caches.open(cacheName)).match(new URL('index.html',scope)) || Promise.reject(error);
       }
     })());return;
   }
