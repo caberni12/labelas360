@@ -144,7 +144,7 @@ const LabelCloud = (() => {
       await activate(session, attempt);
       return Boolean(profile);
     } catch (error) {
-      if (attempt === revision && error.status === 403) applySession(null);
+      if (attempt === revision && [401,403].includes(error.status)) applySession(null);
       throw error;
     }
   }
@@ -176,8 +176,10 @@ const LabelCloud = (() => {
   }
 
   async function google(remember = true) {
-    const {redirect, challenge} = await pkce('google', remember);
     await ensureConfig();
+    const state = await fetchJSON(endpoint+'?resource=auth_status');
+    if (state?.google !== true || state?.mode !== 'direct') throw new CloudError('Actualiza la función labelas360 a la versión 1.1.7 antes de ingresar.', 503);
+    const {redirect, challenge} = await pkce('google', remember);
     const target = new URL(endpoint);
     target.search = new URLSearchParams({
       resource:'auth_start', redirect_to: redirect, code_challenge: challenge
@@ -234,42 +236,23 @@ const LabelCloud = (() => {
   async function finishReturn() {
     const address = new URL(location.href);
     const fragment = new URLSearchParams(address.hash.slice(1));
-    const error = address.searchParams.get('error_description') || fragment.get('error_description');
-    if (error) {
+    if (fragment.has('asl_error') || address.searchParams.has('error_description')) {
       clearCallback(address);
-      throw new CloudError('El acceso no se completó. Vuelve a iniciar sesión o solicita un enlace nuevo.');
+      sessionStorage.removeItem(storagePrefix + 'pkce');
+      throw new CloudError('El acceso con Google se canceló o no se completó. Vuelve a intentarlo.');
     }
-    if (fragment.get('type') === 'signup' && fragment.has('access_token')) {
-      clearCallback(address);
-      return 'confirmed';
-    }
-    const code = address.searchParams.get('code');
-    if (!code) return pendingRecovery() ? 'recovery' : null;
-
+    const code = fragment.get('asl_code');
+    if (!code) return null;
+    const state = fragment.get('asl_state');
     const raw = sessionStorage.getItem(storagePrefix + 'pkce');
     clearCallback(address);
     sessionStorage.removeItem(storagePrefix + 'pkce');
-    if (!raw) throw new CloudError('Abre el enlace en el mismo navegador donde empezaste el acceso.');
     let flow;
-    try {
-      flow = JSON.parse(raw);
-    } catch {
-      // Conserva los inicios de Google que hayan empezado en 1.0.3.
-      flow = {flow: 'google', remember: true, verifier: raw};
-    }
-    if (!flow?.verifier || !['google', 'recovery'].includes(flow.flow)) {
-      throw new CloudError('Vuelve a iniciar el acceso para generar un enlace nuevo.');
-    }
+    try { flow = JSON.parse(raw); } catch {}
+    if (!flow?.verifier || flow.flow !== 'google' || !state) throw new CloudError('Completa el acceso en la misma pestaña donde lo iniciaste.');
     const attempt = ++revision;
-    const next = await exchange('pkce', {auth_code: code, code_verifier: flow.verifier});
+    const next = await exchange('google_direct', {auth_code: code, code_verifier: flow.verifier, state, redirect_to: returnURL()});
     if (attempt !== revision) return null;
-    if (flow.flow === 'recovery') {
-      await readProfile(next);
-      if (attempt !== revision) return null;
-      recovery = next;
-      write('recovery', next, 'sessionStorage');
-      return 'recovery';
-    }
     await activate(next, attempt, flow.remember !== false);
     return profile ? 'signed-in' : null;
   }

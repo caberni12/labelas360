@@ -1473,5 +1473,5 @@ LabelCloud.finishReturn().then(async()=>{await LabelCloud.restore();await Licens
 if('serviceWorker'in navigator&&location.protocol!=='file:'&&!window.Capacitor?.isNativePlatform?.()){
   if(location.hostname==='127.0.0.1'&&location.port==='17360'){
     navigator.serviceWorker.getRegistrations().then(items=>Promise.all(items.filter(r=>r.scope===location.origin+'/').map(r=>r.unregister()))).catch(console.warn);
-  }else navigator.serviceWorker.register('./sw.js?v=115',{updateViaCache:'none'}).catch(console.warn);
+  }else navigator.serviceWorker.register('./sw.js?v=117',{updateViaCache:'none'}).catch(console.warn);
 }
